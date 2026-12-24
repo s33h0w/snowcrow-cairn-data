@@ -1,0 +1,27 @@
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+
+Mirror repository: https://github.com/s33h0w/snowcrow-cairn-data
+Full legal code: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+License deed: https://creativecommons.org/licenses/by-sa/4.0/
+
+--------------------------------------------------------------------------------
+Attribution & ShareAlike Notice
+--------------------------------------------------------------------------------
+
+This repository contains Adapted Material derived from:
+
+  Cairn Second Edition (Player's Guide & Warden's Guide)
+  by Yochai Gal (https://cairnrpg.com)
+  Original site: https://cairnrpg.com/second-edition/
+  Upstream markdown source: https://github.com/yochaigal/cairn
+  Upstream commit: 6cec052c5fb7820d4b2b0d697046f837c68f7800
+  Licensed under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+
+Changes were made: the rules text was structured as TypeScript game data tables
+under `data/`, excerpted, summarised, and re-expressed for deterministic rules
+adjudication in Snowcrow (https://snowcrow.app).
+
+All material in this repository is licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International license.
+
+Not affiliated with or endorsed by Cairn, Yochai Gal, or Cairn Press.
