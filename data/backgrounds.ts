@@ -13,6 +13,10 @@ export interface BackgroundTableRow {
   items?: CairnItem[];
   /** In-place overrides on existing startingGear entries by id (e.g. Fletchwind Bow wood damage/bulk/armor/equipped state). */
   itemPatches?: Record<string, Partial<Omit<CairnItem, 'id'>>>;
+  /** Extra starting gold pieces granted by this table result (6 rows across 20 backgrounds). */
+  goldBonus?: number;
+  /** Extra starting HP die rolled and added to base 1d6 HP (Fieldwarden TA#6, Kettlewright TA#5). */
+  hpBonusDie?: Die;
 }
 
 export interface BackgroundTable {
@@ -61,7 +65,7 @@ export const BACKGROUNDS: Background[] = [
         { value: 2, text: 'You dematerialized a beloved pet, which now follows you invisible. Share its senses (add a Fatigue each time); it follows basic commands.' },
         { value: 3, text: 'A long-acting truth serum has yet to wear off; you cannot repeat lies you have heard.' },
         { value: 4, text: 'Your fake gold was uncovered and you fled. Take a heavy Metal Ingot and Gold Powder (3 uses).', items: [item('Metal Ingot', { size: 'bulky' }), item('Gold Powder', { count: 3 })] },
-        { value: 5, text: 'A rival stole your blueprint before it was proven. Take a prototype Blunderbuss (d12, blast, bulky, one round to reload) and a taste for revenge.', items: [item('Blunderbuss', { size: 'bulky', weaponDie: 'd12', tags: ['blast'] })] },
+        { value: 5, text: 'A rival stole your blueprint before it was proven. Take a prototype Blunderbuss (d12, blast, bulky, one round to reload) and a taste for revenge.', items: [item('Blunderbuss', { size: 'bulky', weaponDie: 'd12', tags: ['blast', 'reload'] })] },
         { value: 6, text: 'Ridiculed for turning gold into lead. Take a bottle of Universal Solvent (2 uses) that dissolves anything it touches.', items: [item('Universal Solvent', { count: 2 })] },
       ],
     },
@@ -167,7 +171,7 @@ export const BACKGROUNDS: Background[] = [
         { value: 1, text: 'A crow-shaped amulet: ask the dead a question (add a Fatigue each time); they do not always speak truthfully.', items: [item('Crow Amulet')] },
         { value: 2, text: 'A mortal wound from a freed revenant, healed into disfigurement. You need neither air nor sustenance, but still feel pain and death; the dead see you as one of their own.' },
         { value: 3, text: 'A Blood Pail (bulky): empty it to raise a servant of 6 HP, 1 Armor, 13 STR, 11 DEX, 4 WIL, shard fists (d8+d8). One at a time; if destroyed, lose 1d4 STR permanently.', items: [item('Blood Pail', { size: 'bulky' })] },
-        { value: 4, text: 'A burial wagon (+6 slots, slow) and a stubborn old donkey (+4 slots, only +2 if pulling the wagon).' },
+        { value: 4, text: 'A burial wagon (+6 slots, slow) and a stubborn old donkey (+4 slots, only +2 if pulling the wagon).', items: [item('Burial Wagon & Donkey', { size: 'petty', slotBonus: 8, tags: ['+8 slots', 'slow', 'mount'] })] },
         { value: 5, text: 'The Detect Magic Spellbook, stolen from an ancient library. Detect Magic: see or hear nearby magical auras; it warms when magic is used nearby.', items: [item('Spellbook (Detect Magic)')] },
         { value: 6, text: 'A plague doctor’s mask, taken after its owner died of the disease that wiped out everyone you knew.', items: [item("Plague Doctor's Mask")] },
       ],
@@ -200,7 +204,7 @@ export const BACKGROUNDS: Background[] = [
     tableA: {
       title: 'What was your last big job?',
       rows: [
-        { value: 1, text: 'A noble’s summer home, full of fine wine (+20gp). Take Fence Cutters.', items: [item('Fence Cutters')] },
+        { value: 1, text: 'A noble’s summer home, full of fine wine (+20gp). Take Fence Cutters.', items: [item('Fence Cutters')], goldBonus: 20 },
         { value: 2, text: 'A bank — you were caught. You bear a brand visible only by firelight; anyone who sees it can ask you for a beer. Take Retractable Wires.', items: [item('Retractable Wires')] },
         { value: 3, text: 'A guild warehouse. Take a Ladder (bulky, 10ft) and Blinding Powder (1 use).', items: [item('Ladder (10ft)', { size: 'bulky' }), item('Blinding Powder', { count: 1 })] },
         { value: 4, text: 'A moneylender — someone beat you to it but left a Scroll of Arcane Eye (petty). Arcane Eye: see through a floating magical eyeball at your command.', items: [item('Scroll of Arcane Eye', { size: 'petty' })] },
@@ -241,7 +245,7 @@ export const BACKGROUNDS: Background[] = [
         { value: 3, text: 'An antlered, toothy demon nearly ended you. Take a blood-stained Bone Knife (d6); on Critical Damage its next attack becomes enhanced.', items: [item('Bone Knife', { weaponDie: 'd6' })] },
         { value: 4, text: 'The Withering, a stem rot from the Roots. Take a Diseased Crop (6 uses) that quickly decays any plant it touches.', items: [item('Diseased Crop', { count: 6 })] },
         { value: 5, text: 'Wolves — or so you thought. You are a Werewolf (8 HP, 15 STR, 14 DEX, claws d6+d6, bite d8). You may turn once per day (WIL save to revert); survivors of your attacks risk infection.' },
-        { value: 6, text: 'Crop thieves, and you were outnumbered. Start with +d4 HP and a Cusped Falchion (d8).', items: [item('Cusped Falchion', { weaponDie: 'd8' })] },
+        { value: 6, text: 'Crop thieves, and you were outnumbered. Start with +d4 HP and a Cusped Falchion (d8).', items: [item('Cusped Falchion', { weaponDie: 'd8' })], hpBonusDie: 'd4' },
       ],
     },
     tableB: {
@@ -384,7 +388,7 @@ export const BACKGROUNDS: Background[] = [
         { value: 2, text: 'A friend disappeared into the forest; you see their face in any tea you brew. Take a Soporific Concoction (3 uses).', items: [item('Soporific Concoction', { count: 3 })] },
         { value: 3, text: 'Poisoned, you lost taste and smell but now withstand noxious fumes. Always carry Antitoxin (2 uses).', items: [item('Antitoxin', { count: 2 })] },
         { value: 4, text: 'Your experiments turned your skin green — you gain nourishment as a plant: no Rations needed, but a day without sun and water leaves you deprived.' },
-        { value: 5, text: 'Your prize corpseflower killed a judge. You fled with the Prize Money (100gp) and a warrant.' },
+        { value: 5, text: 'Your prize corpseflower killed a judge. You fled with the Prize Money (100gp) and a warrant.', goldBonus: 100 },
         { value: 6, text: 'A restorative tincture with unintended side-effects. Take a Healing Potion that fully restores STR; only you know its cost.', items: [item('Healing Potion', { count: 1 })] },
       ],
     },
@@ -524,12 +528,12 @@ export const BACKGROUNDS: Background[] = [
     tableA: {
       title: 'What is your trade?',
       rows: [
-        { value: 1, text: 'You build contraptions for guilds, no questions asked. Take an extra 40gp and a wanted poster; you can open almost any door or vault.' },
+        { value: 1, text: 'You build contraptions for guilds, no questions asked. Take an extra 40gp and a wanted poster; you can open almost any door or vault.', goldBonus: 40 },
         { value: 2, text: 'You hawk home goods and tools. Take 20gp of gear; you are fluent in the Traveler’s Cant.' },
         { value: 3, text: 'A military smelter ruined by peace. Take a smelting hammer (d10, bulky) and a tin helm (+1 Armor); you can repair armor.', items: [item('Smelting Hammer', { size: 'bulky', weaponDie: 'd10' }), item('Tin Helm', { armor: 1, equipped: true })] },
         { value: 4, text: 'You sell to monasteries and nobles. Take a Spyglass, a Necklace (petty, 20gp), and a Scroll of Mirrorwalk (petty).', items: [item('Spyglass'), item('Necklace', { size: 'petty' }), item('Scroll of Mirrorwalk', { size: 'petty' })] },
-        { value: 5, text: 'You guard money exchanges. Start with +d4 HP, a Long Sword (d10, bulky), and a Gambeson (+1 Armor).', items: [item('Long Sword', { size: 'bulky', weaponDie: 'd10' }), item('Gambeson', { armor: 1, equipped: true })] },
-        { value: 6, text: 'You scavenge battlefields. Take a young Donkey (+4 slots, slow), a Crossbow (d8, bulky), and a Saw (d6).', items: [item('Crossbow', { size: 'bulky', weaponDie: 'd8' }), item('Saw', { weaponDie: 'd6' })] },
+        { value: 5, text: 'You guard money exchanges. Start with +d4 HP, a Long Sword (d10, bulky), and a Gambeson (+1 Armor).', items: [item('Long Sword', { size: 'bulky', weaponDie: 'd10' }), item('Gambeson', { armor: 1, equipped: true })], hpBonusDie: 'd4' },
+        { value: 6, text: 'You scavenge battlefields. Take a young Donkey (+4 slots, slow), a Crossbow (d8, bulky), and a Saw (d6).', items: [item('Young Donkey', { size: 'petty', slotBonus: 4, tags: ['+4 slots', 'slow', 'mount'] }), item('Crossbow', { size: 'bulky', weaponDie: 'd8' }), item('Saw', { weaponDie: 'd6' })] },
       ],
     },
     tableB: {
@@ -587,7 +591,7 @@ export const BACKGROUNDS: Background[] = [
     startingGear: [
       item('Rations', { count: 3 }),
       item('Torch', { count: 3 }),
-      item('Cart', { size: 'bulky', tags: ['+4 slots'] }),
+      item('Cart', { size: 'bulky', slotBonus: 4, tags: ['+4 slots'] }),
       item('Trick Playing Cards'),
       item('Fancy Hat', { size: 'petty' }),
       item('Cane Sword', { weaponDie: 'd6', equipped: true }),
@@ -634,7 +638,7 @@ export const BACKGROUNDS: Background[] = [
         { value: 1, text: 'No innocent blood — take a Steadymade Buckler (+1 Armor); while held, you cannot be moved with both feet planted.', items: [item('Steadymade Buckler', { armor: 1, equipped: true })] },
         { value: 2, text: 'Revere the tools of death — take a Wyrmbone Whetstone; a half-hour sharpening makes attacks enhanced until STR damage is dealt.', items: [item('Wyrmbone Whetstone')] },
         { value: 3, text: 'To the death, always — take a Death-Whistle (1 charge) that frightens all who hear it (WIL save or flee).', items: [item('Death-Whistle', { count: 1 })] },
-        { value: 4, text: 'Revere the dead — take an extra 30gp; you always place two gold pieces on a slain foe’s eyelids.' },
+        { value: 4, text: 'Revere the dead — take an extra 30gp; you always place two gold pieces on a slain foe’s eyelids.', goldBonus: 30 },
         { value: 5, text: 'Loyalty to the work — take a weathered Tally Stick that hardens (d8) once a vow is marked, snapping if broken.', items: [item('Tally Stick', { weaponDie: 'd8' })] },
         { value: 6, text: 'Always pay your debts — you carry a Blacked-Out Ledger packed with old obligations and unfinished ties.', items: [item('Blacked-Out Ledger')] },
       ],
@@ -642,12 +646,12 @@ export const BACKGROUNDS: Background[] = [
     tableB: {
       title: 'What breed is your horse?',
       rows: [
-        { value: 1, text: 'Heavy Destrier — built for war; 8 HP, 1 Armor, hooves (d10+d10), +2 slots.' },
-        { value: 2, text: 'Blacklegged Dandy — hardy; Tough or Perilous terrain one step easier; 6 HP, +4 slots.' },
-        { value: 3, text: 'Rivertooth — impressively strong; 4 HP, +6 slots (+2 if carrying two people).' },
-        { value: 4, text: 'Piebald Cob — intelligent, understands simple commands; 6 HP, +4 slots.' },
-        { value: 5, text: 'Linden White — agile maneuvers; no DEX save to flee; 4 HP, +3 slots.' },
-        { value: 6, text: 'Stray Fogger — wild but very fast, even in Tough terrain; 4 HP, +2 slots.' },
+        { value: 1, text: 'Heavy Destrier — built for war; 8 HP, 1 Armor, hooves (d10+d10), +2 slots.', items: [item('Heavy Destrier', { size: 'petty', slotBonus: 2, tags: ['+2 slots', 'mount'] })] },
+        { value: 2, text: 'Blacklegged Dandy — hardy; Tough or Perilous terrain one step easier; 6 HP, +4 slots.', items: [item('Blacklegged Dandy', { size: 'petty', slotBonus: 4, tags: ['+4 slots', 'mount'] })] },
+        { value: 3, text: 'Rivertooth — impressively strong; 4 HP, +6 slots (+2 if carrying two people).', items: [item('Rivertooth', { size: 'petty', slotBonus: 6, tags: ['+6 slots', 'mount'] })] },
+        { value: 4, text: 'Piebald Cob — intelligent, understands simple commands; 6 HP, +4 slots.', items: [item('Piebald Cob', { size: 'petty', slotBonus: 4, tags: ['+4 slots', 'mount'] })] },
+        { value: 5, text: 'Linden White — agile maneuvers; no DEX save to flee; 4 HP, +3 slots.', items: [item('Linden White', { size: 'petty', slotBonus: 3, tags: ['+3 slots', 'mount'] })] },
+        { value: 6, text: 'Stray Fogger — wild but very fast, even in Tough terrain; 4 HP, +2 slots.', items: [item('Stray Fogger', { size: 'petty', slotBonus: 2, tags: ['+2 slots', 'mount'] })] },
       ],
     },
   },
@@ -672,7 +676,7 @@ export const BACKGROUNDS: Background[] = [
         { value: 3, text: 'A silver marsh crawler that killed someone close. Take its Tooth (petty), which hums when something stalks you.', items: [item('Crawler Tooth', { size: 'petty' })] },
         { value: 4, text: 'A forest spirit. Take a Heartseed (plant it to grow a new forest) and Iron Bracers (+1 Armor, bulky).', items: [item('Heartseed'), item('Iron Bracers', { size: 'bulky', armor: 1, equipped: true })] },
         { value: 5, text: 'A hollow wolf, nursed back to health and loyal unto death; a great tunneler (5 HP, 11 STR, 13 DEX, 8 WIL, teeth d6).' },
-        { value: 6, text: 'An azure warbler. Take a Paring Knife (d6), an extra 20gp, and a pang of regret.', items: [item('Paring Knife', { weaponDie: 'd6' })] },
+        { value: 6, text: 'An azure warbler. Take a Paring Knife (d6), an extra 20gp, and a pang of regret.', items: [item('Paring Knife', { weaponDie: 'd6' })], goldBonus: 20 },
       ],
     },
     tableB: {
@@ -714,7 +718,7 @@ export const BACKGROUNDS: Background[] = [
     tableB: {
       title: 'What pays your way across the land?',
       rows: [
-        { value: 1, text: 'Performance — taverns yield room and board, and sometimes tips. Start with an extra 10gp.' },
+        { value: 1, text: 'Performance — taverns yield room and board, and sometimes tips. Start with an extra 10gp.', goldBonus: 10 },
         { value: 2, text: 'Bodyguard — you protect the fearful. Start with a Rapier (d8).', items: [item('Rapier', { weaponDie: 'd8' })] },
         { value: 3, text: 'Wares — buy low, sell high. You keep a keen eye for bargains and carry a small stock of trade goods worth up to 20gp.' },
         { value: 4, text: 'Transport — you deliver “delicate” packages; you have a contact in any major town.' },

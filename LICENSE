@@ -17,9 +17,15 @@ This repository contains Adapted Material derived from:
   Upstream commit: 6cec052c5fb7820d4b2b0d697046f837c68f7800
   Licensed under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
 
+Simplified Chinese localization & terminology reference (CC BY-SA 4.0):
+  Site: https://zh.cairnrpg.com
+  Repository: https://github.com/Ascll-Ray/cairn-zh
+  Maintained by Ascll-Ray (https://github.com/Ascll-Ray), building on the
+  first-edition Simplified Chinese translation foundation by ZzNoah.
+
 Changes were made: the rules text was structured as TypeScript game data tables
 under `data/`, excerpted, summarised, and re-expressed for deterministic rules
-adjudication in Snowcrow (https://snowcrow.app).
+adjudication in Snowcrow (https://snowcrow.app), with Simplified Chinese string tables under `data/zh/` aligning core terminology with https://zh.cairnrpg.com.
 
 All material in this repository is licensed under the Creative Commons
 Attribution-ShareAlike 4.0 International license.

@@ -20,10 +20,13 @@
 //   dungeon-exploration 227-228 · growth 229-232 · knowledge-and-perception 233-235 · npc-tables 236-240 ·
 //   saves 241-246 · variable-difficulty 247-250 · wilderness-exploration 251
 //
-// Excluded (logged in RULEBOOK_EXCLUDED): PG vald; WG detachments/creating-monsters/creating-backgrounds/
-//   about-the-example-party/bibliography/pointcrawls/reliquary(46)/spellbooks(100)/setting-seeds/dungeon-seeds/
-//   forest-seeds/naming-procedures/vald; artwork.
-//   core-rules sections for Magic, Detachments, and Hirelings are transcribed verbatim as part of core-rules.md
+// Excluded (structured three-disposition ledger in RULEBOOK_EXCLUDED: deferred-planned / needs-feasibility /
+//   permanent-exclude): 5 Item 202 Wave 2 modules (vald/dungeon-seeds/setting-seeds/naming-procedures/
+//   creating-backgrounds expertise filter) are wired and tracked in RULEBOOK_WIRED_MODULES; RULEBOOK_EXCLUDED
+//   holds 7 0.6+ deferred-planned expansions (spellbooks/reliquary/creating-monsters/forest-seeds/detachments/
+//   faction-actions-and-weather/weather-in-vald) and 5 verified permanent-exclude items (artwork/bibliography/
+//   example-party/Roc/offline guides).
+//   core-rules sections for Hirelings, Detachments, and Relics are transcribed verbatim as part of core-rules.md
 //   and tracked as uncovered in RULEBOOK_GAPS.
 //   Note: procedures.md places Wilderness Cycle/Events/Elements/Actions under the "Terrain Difficulty" H2;
 //   this transcription logically groups them on p33 while keeping the 5-page H2 count.
@@ -68,6 +71,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Roll or Choose a Background',
     text: 'Roll or choose a Background from the table and note its page number. Choose a name from that page’s list and record your starting items; then roll on each table included in the Background, recording the items, skills, or abilities from each result. Some backgrounds ask you to consult the Marketplace tables.',
     specRefs: ['CC-01', 'CC-02'],
+    ruleIds: ['start', 'choose_new_character'],
     actionIds: ['save'],
     evalIds: ['CN-CC-03'],
     coverage: 'asserted',
@@ -79,6 +83,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Backgrounds(d20)',
     text: '1 Aurifex · 2 Barber-Surgeon · 3 Beast Handler · 4 Bonekeeper · 5 Cutpurse · 6 Fieldwarden · 7 Fletchwind · 8 Foundling · 9 Fungal Forager · 10 Greenwise · 11 Half-Witch · 12 Hexenbane · 13 Jongleur · 14 Kettlewright · 15 Marchguard · 16 Mountebank · 17 Outrider · 18 Prowler · 19 Rill Runner · 20 Scrivener.',
     specRefs: ['CC-02'],
+    ruleIds: ['start', 'choose_new_character'],
     evalIds: ['CN-CC-03'],
     coverage: 'asserted',
     dataRefs: ['backgrounds'],
@@ -90,8 +95,9 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Attributes, HP & Traits',
     text: 'Roll your three Attributes and Hit Protection, then roll the rest of your Character Traits and on the Bonds table. Finally, roll your Age (2d20+10); if you are the youngest character, roll on the Omens table and read the result aloud to the other players. The Warden should incorporate Omens into the setting as they see fit.',
     specRefs: ['CC-01', 'CC-03'],
+    ruleIds: ['start', 'choose_new_character'],
     actionIds: ['save'],
-    evalIds: ['CN-CC-01', 'CN-CC-06'],
+    evalIds: ['CN-CC-01', 'CN-CC-04', 'CN-CC-05', 'CN-CC-06'],
     coverage: 'asserted',
   },
   {
@@ -101,6 +107,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Attributes',
     text: 'PCs have just three Attributes: Strength (STR), Dexterity (DEX), and Willpower (WIL). Roll 3d6 for each, in order, then you may swap any two of the results. Attributes are not universal descriptors — a character with low STR is not hopelessly weak, just at higher risk.',
     specRefs: ['CC-01', 'SV-01'],
+    ruleIds: ['start', 'intent_save'],
     actionIds: ['save'],
     evalIds: ['CN-CC-01'],
     coverage: 'asserted',
@@ -112,6 +119,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Hit Protection',
     text: 'Roll 1d6 to determine your starting Hit Protection (HP), which reflects your ability to avoid damage in combat. It does not indicate health or fortitude, nor is it lost for long. If an attack takes your HP exactly to 0, you must roll on the Scars table.',
     specRefs: ['CC-01', 'SC-02'],
+    ruleIds: ['start', 'respond_player_roll'],
     evalIds: ['CN-CC-02', 'CN-SC-04'],
     coverage: 'asserted',
   },
@@ -122,7 +130,8 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Inventory',
     text: 'Characters have ten inventory slots, but can only comfortably carry four or five items without the help of bags, backpacks, horses, or carts. Each PC starts with a Backpack that holds up to six slots of items or Fatigue. Inventory is abstract and adjudicated by the Warden from the fiction; filling all 10 slots reduces a character to 0 HP, and no one can fill more than ten.',
     specRefs: ['IV-01'],
-    actionIds: ['manage-inventory'],
+    ruleIds: ['intent_inventory', 'intent_use_item'],
+    actionIds: ['inventory'],
     evalIds: ['CN-IV-01', 'CN-IV-03', 'CN-IV-04'],
     coverage: 'asserted',
   },
@@ -133,7 +142,8 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Inventory Slots',
     text: 'Most items take one slot. Petty items take no slots; bulky items take two. A bag of coins worth less than 100gp is petty and does not occupy a slot.',
     specRefs: ['IV-01'],
-    actionIds: ['manage-inventory'],
+    ruleIds: ['intent_inventory'],
+    actionIds: ['inventory'],
     evalIds: ['CN-IV-02'],
     coverage: 'asserted',
   },
@@ -143,8 +153,11 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     kind: 'table',
     title: '[PG] Character Traits · Physique(d10)',
     text: '1 Athletic · 2 Brawny · 3 Flabby · 4 Lanky · 5 Rugged · 6 Scrawny · 7 Short · 8 Statuesque · 9 Stout · 10 Towering.',
+    specRefs: ['CC-01'],
+    ruleIds: ['start', 'choose_new_character'],
     evalIds: ['CN-CC-04'],
     coverage: 'asserted',
+    dataRefs: ['character-traits'],
   },
   {
     id: 'CN-p007-02',
@@ -152,8 +165,11 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     kind: 'table',
     title: '[PG] Character Traits · Skin(d10)',
     text: '1 Birthmarked · 2 Marked · 3 Oily · 4 Rosy · 5 Scarred · 6 Soft · 7 Tanned · 8 Tattooed · 9 Weathered · 10 Webbed.',
+    specRefs: ['CC-01'],
+    ruleIds: ['start', 'choose_new_character'],
     evalIds: ['CN-CC-04'],
     coverage: 'asserted',
+    dataRefs: ['character-traits'],
   },
   {
     id: 'CN-p007-03',
@@ -161,8 +177,11 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     kind: 'table',
     title: '[PG] Character Traits · Hair(d10)',
     text: '1 Bald · 2 Braided · 3 Curly · 4 Filthy · 5 Frizzy · 6 Long · 7 Luxurious · 8 Oily · 9 Wavy · 10 Wispy.',
+    specRefs: ['CC-01'],
+    ruleIds: ['start', 'choose_new_character'],
     evalIds: ['CN-CC-04'],
     coverage: 'asserted',
+    dataRefs: ['character-traits'],
   },
   {
     id: 'CN-p007-04',
@@ -170,8 +189,11 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     kind: 'table',
     title: '[PG] Character Traits · Face(d10)',
     text: '1 Bony · 2 Broken · 3 Chiseled · 4 Elongated · 5 Pale · 6 Perfect · 7 Rakish · 8 Sharp · 9 Square · 10 Sunken.',
+    specRefs: ['CC-01'],
+    ruleIds: ['start', 'choose_new_character'],
     evalIds: ['CN-CC-04'],
     coverage: 'asserted',
+    dataRefs: ['character-traits'],
   },
   {
     id: 'CN-p007-05',
@@ -179,8 +201,11 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     kind: 'table',
     title: '[PG] Character Traits · Speech(d10)',
     text: '1 Blunt · 2 Booming · 3 Cryptic · 4 Droning · 5 Formal · 6 Gravelly · 7 Precise · 8 Squeaky · 9 Stuttering · 10 Whispery.',
+    specRefs: ['CC-01'],
+    ruleIds: ['start', 'choose_new_character'],
     evalIds: ['CN-CC-04'],
     coverage: 'asserted',
+    dataRefs: ['character-traits'],
   },
   {
     id: 'CN-p007-06',
@@ -188,8 +213,11 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     kind: 'table',
     title: '[PG] Character Traits · Clothing(d10)',
     text: '1 Antique · 2 Bloody · 3 Elegant · 4 Filthy · 5 Foreign · 6 Frayed · 7 Frumpy · 8 Livery · 9 Rancid · 10 Soiled.',
+    specRefs: ['CC-01'],
+    ruleIds: ['start', 'choose_new_character'],
     evalIds: ['CN-CC-04'],
     coverage: 'asserted',
+    dataRefs: ['character-traits'],
   },
   {
     id: 'CN-p007-07',
@@ -197,8 +225,11 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     kind: 'table',
     title: '[PG] Character Traits · Virtue(d10)',
     text: '1 Ambitious · 2 Cautious · 3 Courageous · 4 Disciplined · 5 Gregarious · 6 Honorable · 7 Humble · 8 Merciful · 9 Serene · 10 Tolerant.',
+    specRefs: ['CC-01'],
+    ruleIds: ['start', 'choose_new_character'],
     evalIds: ['CN-CC-04'],
     coverage: 'asserted',
+    dataRefs: ['character-traits'],
   },
   {
     id: 'CN-p007-08',
@@ -206,8 +237,11 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     kind: 'table',
     title: '[PG] Character Traits · Vice(d10)',
     text: '1 Aggressive · 2 Bitter · 3 Craven · 4 Deceitful · 5 Greedy · 6 Lazy · 7 Nervous · 8 Rude · 9 Vain · 10 Vengeful.',
+    specRefs: ['CC-01'],
+    ruleIds: ['start', 'choose_new_character'],
     evalIds: ['CN-CC-04'],
     coverage: 'asserted',
+    dataRefs: ['character-traits'],
   },
   {
     id: 'CN-p008-01',
@@ -216,11 +250,12 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Bonds(d20)',
     text: '1 A Single Gem (500gp, cold and brittle) inherited from a long-dead relative; squander it and a forgotten debt is called in · 2 A distant cousin’s small inheritance: 20gp and a Strange Compass (petty) that always points deep into the Wood · 3 A Portrait in a locket (petty) of a past love lost to the Wood, whom you somehow know still lives · 4 A Tiny Crystal Prism (petty): held up it shows visions deep in the Wood, and sometimes you feel watched back · 5 You once freed a Naiad, who gave you Silver Moss (petty): swallow it near water and it repays its debt once · 6 A Journal bound in bark that each night writes the day’s events, crudely but accurately · 7 Half an Ancient Key (petty): joined with its twin it opens a Gate through any door · 8 A Letter (petty) proving you are Fae nobility, plus a time and place to meet · 9 You owe a great debt to a noble and carry their Signet Ring (petty) as proof of protection and obligation · 10 You consumed a Mischievous Spirit, occupying 1 slot and absorbing 1 Fatigue each day, wanting to be taken home to the Wood · 11 A Rolled-Up Map (petty) marked with an X, pointing to treasure deep in the Wood · 12 A Letter (petty) sealed with tree sap, addressed only to the Lord of Winter · 13 You once ignored a wounded beast in the forest and now see it whenever alone; you cannot panic when acting alone · 14 A Bracelet (petty) woven from twine and wildflowers, a rare gift promised to a childhood friend · 15 A Stone Heart cursed by a creature of the Wood: it grows heavier by one slot each month, and until the debt is lifted you cannot truly die · 16 A Whistle (petty) carved from an Oak Lord’s branch, which you cannot seem to rid yourself of · 17 A dried Blood-Red Flower (petty) from the Dawn Brigade: when it turns white, the favor is owed · 18 A Miniature Lute left by a wandering entertainer; something rattles inside · 19 A Twig (petty) brought by a white crow in a dream, smelling faintly of sulfur and believed lucky · 20 An ancestor wronged a Moss Witch, cursing your bloodline: mirrors shatter before you, and the shards sometimes reveal illusions.',
     specRefs: ['CC-03', 'BO-01'],
+    ruleIds: ['start', 'choose_new_character', 'intent_travel', 'intent_rest', 'respond_player_roll'],
     actionIds: ['examine'],
     evalIds: ['CN-CC-05'],
     coverage: 'asserted',
-    note: '#15 Stone Heart follows the PG table (re-roll one slot monthly, cannot truly die while debt remains); WG growth.md Cobb example adds "(1 Armor)" — upstream inconsistency ignored.',
-    dataRefs: ['bonds'],
+    note: '#15 Stone Heart follows the PG table (cannot truly die while debt remains; single-charge bounded recharge on settlement week rest prevents fuzz soft-lock); WG growth.md Cobb example adds "(1 Armor)" — upstream inconsistency ignored.',
+    dataRefs: ['character-traits'],
   },
   {
     id: 'CN-p009-01',
@@ -229,9 +264,10 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Omens(d20)',
     text: '1 A life-giving river turns black and putrid; elders point to a recent desecration · 2 Winter arrives too early, and the frost in windows, ponds, and ground cracks forms a map · 3 A thick fog encroaches on a holy grove, said to be the work of an angered forest spirit · 4 The night sky dims as stars vanish one by one, and hellish things drag people into the Roots · 5 Songbirds fall eerily silent, and hunters see a spectral figure roaming the forest · 6 Tear-shaped stones spark a gold rush; locals believe the earth weeps for a coming tragedy · 7 Swarming pests gnaw at the edges of dreams, and a buzzing from the Wood draws nearer · 8 A famous mother tree bleeds red sap, worrying the elders · 9 The moon turns deep crimson, and the boundary between the Wood and the mortal realm thins · 10 Cracks open in the night sky into a swirling vortex; many fear what may emerge · 11 An extinct night-blooming flower returns, intoxicating yet causing vivid nightmares · 12 Livestock grow agitated; shepherds speak of a howl from the Wood at each full moon · 13 Insect swarms flee the Wood, destroying wooden structures, their wings humming a forgotten rhyme · 14 Those who kill a white-streaked beast are cursed to die; prey grows ever scarcer · 15 Laughter echoes from wells all over the city, turning to sobs at night · 16 The constellations shift into unfamiliar patterns, baffling stargazers and sages alike · 17 A village’s ancient tree withers without cause; cut open, a bloody hand is found within · 18 Statues weep blood and the village has lain barren; a single child is hidden away by the elders · 19 Beasts act strangely, and a shadowy figure in the Wood calls to the animals · 20 A red-robed figure enters children’s dreams with one warning: a fire is coming to consume everything.',
     specRefs: ['CC-03'],
+    ruleIds: ['start', 'choose_new_character'],
     evalIds: ['CN-CC-06'],
     coverage: 'asserted',
-    dataRefs: ['omens'],
+    dataRefs: ['character-traits'],
   },
 
   // PG · core-rules (pages 10-21)
@@ -242,6 +278,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Attributes · Uses',
     text: 'Each Attribute is used in different circumstances. STR: saves requiring physical power (lifting gates, bending bars, resisting poison). DEX: saves requiring poise, speed, and reflexes (dodging, climbing, sneaking, balancing). WIL: saves to persuade, deceive, interrogate, intimidate, charm, provoke, and manipulate spells.',
     specRefs: ['SV-02'],
+    ruleIds: ['intent_save'],
     actionIds: ['save'],
     evalIds: ['CN-SV-02', 'CN-SV-03', 'CN-SV-04'],
     coverage: 'asserted',
@@ -253,6 +290,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Saves',
     text: 'A save is a roll to avoid negative outcomes from risky choices. Roll a d20 and compare it to the relevant Attribute: equal to or under succeeds, otherwise it fails. A 1 always succeeds and a 20 always fails. When two opponents struggle against each other, or two characters act together, whoever is most at risk saves (usually the one with the lowest relevant Attribute).',
     specRefs: ['SV-01'],
+    ruleIds: ['intent_save', 'respond_player_roll'],
     actionIds: ['save'],
     evalIds: ['CN-SV-01', 'CN-SV-05'],
     coverage: 'asserted',
@@ -264,6 +302,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Healing & Recovery',
     text: 'Resting a few moments and drinking water restores lost HP but may leave the party exposed. Bandages can stabilize a character who has taken Critical Damage. Attribute loss can usually be restored with a week’s rest, aided by a healer or other expertise. Some healing is free, while magical or more expedient means may come at a cost.',
     specRefs: ['SC-01'],
+    ruleIds: ['intent_rest', 'intent_use_item'],
     actionIds: ['rest'],
     evalIds: ['CN-EX-04'],
     coverage: 'asserted',
@@ -275,6 +314,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Deprivation & Fatigue',
     text: 'A PC lacking a crucial need (such as food or rest) is Deprived; anyone Deprived for more than a day adds 1 Fatigue to their inventory each day. A Deprived PC cannot recover HP, Attributes, or slots from Fatigue. Casting spells or events in the fiction may also force a PC to add Fatigue. Each Fatigue occupies one slot and lasts until the PC can recuperate (such as a full night’s rest in a safe spot). If forced to add Fatigue with no free slot, they must drop an item.',
     specRefs: ['IV-02'],
+    ruleIds: ['intent_rest', 'intent_use_item', 'intent_cast'],
     actionIds: ['use-item', 'rest'],
     evalIds: ['CN-IV-05', 'CN-IV-06'],
     coverage: 'asserted',
@@ -286,6 +326,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Armor',
     text: 'Before calculating damage to HP, subtract the target’s Armor value from the damage roll result. Shields and similar armor grant bonus defense (e.g. +1 Armor), but only while held or worn. No PC, NPC, or monster can have more than 3 Armor.',
     specRefs: ['CM-01'],
+    ruleIds: ['intent_attack', 'respond_player_roll'],
     actionIds: ['attack'],
     evalIds: ['CN-CM-03', 'CN-CM-13'],
     coverage: 'asserted',
@@ -309,6 +350,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Morale',
     text: 'Enemies must pass a WIL save to avoid fleeing when they take their first casualty and again when they lose half their number. Some groups may use their leader’s WIL instead. Lone foes save when reduced to 0 HP. Morale does not affect PCs.',
     specRefs: ['MO-02'],
+    ruleIds: ['respond_player_roll'],
     actionIds: ['morale-check'],
     evalIds: ['CN-CM-12'],
     coverage: 'asserted',
@@ -331,6 +373,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Die of Fate',
     text: 'Roll 1d6 whenever an outcome is uncertain or to introduce an element of chance. A roll of 4 or more generally favors the PCs; 3 or under usually means bad luck for them.',
     specRefs: ['MO-03'],
+    ruleIds: ['intent_fate'],
     actionIds: ['fate', 'die-of-fate'],
     evalIds: ['CN-SV-10'],
     coverage: 'asserted',
@@ -342,10 +385,13 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Combat · Rounds',
     text: 'A Round is roughly ten seconds, with each side taking turns. Each round starts with any PC able to act, followed by their opponents; each side’s actions resolve simultaneously. In the first round, each PC must make a DEX save to act (special circumstances, abilities, items, or skills may waive this); those who fail lose their turn. Opponents then act, the first round ends, and play repeats until one side is defeated or flees.',
     specRefs: ['CM-03'],
+    ruleIds: ['intent_attack', 'respond_player_roll'],
     actionIds: ['attack', 'save'],
     evalIds: ['CN-CM-01', 'CN-CM-02', 'CN-CM-09'],
     coverage: 'asserted',
   },
+  // Distance architecture note: PG p.64 (~40ft combat move) is intentionally theater-of-the-mind (no tactical range bands or grid);
+  // macro wilderness travel duration (PG pp.74-75, 1-7 Watches = distance + path + terrain) is deterministically enforced in data/region-policy.ts.
   {
     id: 'CN-p019-02',
     page: 19,
@@ -353,6 +399,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Combat · Actions',
     text: 'On their turn, a character may move up to 40ft and take one action (casting a spell, attacking, moving again, or another reasonable action). Each round, PCs declare their actions before dice are rolled. If something risky is attempted, the Warden calls for a save from the appropriate PCs or NPCs.',
     specRefs: ['CM-03'],
+    ruleIds: ['intent_attack', 'intent_save'],
     actionIds: ['attack'],
     evalIds: ['CN-CM-01'],
     coverage: 'asserted',
@@ -364,8 +411,9 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Combat · Attacking & Damage',
     text: 'The attacker rolls their weapon die, subtracts the target’s Armor, and deals the remainder to the target’s HP. Attacks in combat automatically hit. If multiple attackers target the same foe, roll all damage dice and keep the single highest result; all actions are declared before being resolved. If an attack takes a PC’s HP exactly to 0, refer to the Scars table.',
     specRefs: ['CM-01'],
+    ruleIds: ['intent_attack', 'respond_player_roll'],
     actionIds: ['attack'],
-    evalIds: ['CN-CM-03', 'CN-CM-04'],
+    evalIds: ['CN-CM-03', 'CN-CM-04', 'CN-CM-19'],
     coverage: 'asserted',
   },
   {
@@ -375,6 +423,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Combat · Attack Modifiers',
     text: 'Fighting from a position of weakness (through cover, with bound hands) makes the attack Impaired, rolling 1d4 damage regardless of the weapon die; unarmed attacks always deal d4. From a position of advantage (a helpless foe, a daring maneuver) the attack is Enhanced, rolling 1d12 damage instead of the normal die. Attacks with the Blast quality affect all targets in the area, rolling separately for each; if unsure how many targets can be hit, roll the related damage die for the result. Attacking with two weapons at once rolls both damage dice and keeps the single highest result (noted as e.g. d8+d8).',
     specRefs: ['CM-02'],
+    ruleIds: ['intent_attack'],
     actionIds: ['attack'],
     evalIds: ['CN-CM-05', 'CN-CM-06', 'CN-CM-07', 'CN-CM-08'],
     coverage: 'asserted',
@@ -386,6 +435,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Combat · Critical Damage',
     text: 'Damage that reduces a target’s HP below zero is subtracted from their STR by the remaining amount. The target must immediately make a STR save using their new STR score to avoid Critical Damage. On a success they are still in the fight (with lower STR) and must keep making critical damage saves when incurring damage. A PC who suffers Critical Damage can only crawl weakly, grasping for life; given aid (such as bandages) they stabilize, otherwise they die within the hour. NPCs and monsters that fail a Critical Damage save are considered dead (per the Warden’s discretion); some enemies trigger special effects when their target fails such a save.',
     specRefs: ['SC-01'],
+    ruleIds: ['respond_player_roll'],
     actionIds: ['save', 'critical-damage-save'],
     evalIds: ['CN-SC-01', 'CN-SC-02', 'CN-SC-03'],
     coverage: 'asserted',
@@ -397,6 +447,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Combat · Attribute Loss',
     text: 'Damage taken outside combat instead reduces an Attribute, typically STR. If STR reaches 0, the PC dies; DEX 0, paralyzed; WIL 0, delirious. A character with DEX or WIL reduced to 0 cannot act until restored through extended rest or extraordinary means.',
     specRefs: ['SC-03'],
+    ruleIds: ['respond_player_roll', 'intent_travel'],
     actionIds: ['save'],
     evalIds: ['CN-SC-06', 'CN-SC-07', 'CN-SC-08'],
     coverage: 'asserted',
@@ -408,6 +459,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Combat · Character Death',
     text: 'When a character dies, the player creates a new character or takes control of a hireling, who immediately joins the party to reduce downtime.',
     specRefs: ['SC-04'],
+    ruleIds: ['choose_new_character'],
     actionIds: ['save'],
     evalIds: ['CN-SC-09'],
     coverage: 'asserted',
@@ -431,6 +483,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Combat · Retreat',
     text: 'Running away from a dire situation always requires a successful DEX save, plus a safe destination to run to.',
     specRefs: ['CM-04'],
+    ruleIds: ['intent_save', 'respond_player_roll'],
     actionIds: ['save'],
     evalIds: ['CN-CM-10'],
     coverage: 'asserted',
@@ -444,7 +497,8 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     specRefs: ['CM-02'],
     actionIds: ['attack'],
     evalIds: ['CN-CM-11'],
-    coverage: 'asserted',
+    coverage: 'uncovered',
+    note: 'Extreme range impairment and distance tracking are deferred to 0.6+.',
   },
   {
     id: 'CN-p020-01',
@@ -453,6 +507,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Scars',
     text: 'If damage reduces a PC’s HP to exactly 0, look up the result on the table below based on the amount of HP lost in the attack. For example, from 3 HP to 0 HP means entry #3 (Walloped).',
     specRefs: ['SC-02'],
+    ruleIds: ['respond_player_roll'],
     actionIds: ['scar-roll'],
     evalIds: ['CN-SC-04'],
     coverage: 'asserted',
@@ -464,6 +519,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Scars Table(d12)',
     text: '1 Lasting Scar: roll 1d6 for location (1 Neck, 2 Hands, 3 Eye, 4 Chest, 5 Legs, 6 Ear), then roll 1d6; if higher than your max HP, take the new result · 2 Rattling Blow: disoriented and shaken; roll 1d6, and if higher than your max HP take the new result · 3 Walloped: sent flying and winded, Deprived until you rest for a few hours; then roll 1d6 and add it to your max HP · 4 Broken Limb: roll 1d6 for location (1-2 Leg, 3-4 Arm, 5 Rib, 6 Skull); once mended, roll 2d6, and if higher than your max HP take the new result · 5 Diseased: a gross, uncomfortable infection; once over it, roll 2d6, and if higher than your max HP take the new result · 6 Reorienting Head Wound: roll 1d6 for the Attribute (1-2 STR, 3-4 DEX, 5-6 WIL), roll 3d6, and if higher than your current Attribute take the new result · 7 Hamstrung: barely able to move until you get serious help and rest; after recovery roll 3d6, and if higher than your max DEX take the new result · 8 Deafened: cannot hear until you find extraordinary aid; make a WIL save, and if you pass, increase your max WIL by 1d4 · 9 Re-brained: part of your psyche knocked loose; roll 3d6, and if higher than your max WIL take the new result · 10 Sundered: an appendage torn off, crippled, or useless (the Warden says which); make a WIL save, and if you pass, increase your max WIL by 1d6 · 11 Mortal Wound: Deprived and out of action; die in one hour unless healed; upon recovery roll 2d6 and take the result as your max HP · 12 Doomed: death was close but you survived; if your next critical damage save fails, you die horribly; if you pass, roll 3d6, and if higher than your max HP take the new result.',
     specRefs: ['SC-02'],
+    ruleIds: ['respond_player_roll', 'intent_rest'],
     actionIds: ['scar-roll'],
     evalIds: ['CN-SC-04', 'CN-SC-05'],
     coverage: 'asserted',
@@ -476,9 +532,10 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Magic · Spellbooks',
     text: 'Spellbooks contain a single spell and take up one slot. They cannot easily be transcribed or created; instead they are recovered from tombs, dungeons, and manors. Some display unusual properties or limitations (a foul smell when opened, an innate intelligence, or legible only in moonlight). Displaying them openly attracts those who seek the arcane, and is considered dangerous.',
     specRefs: ['MG-01'],
+    ruleIds: ['intent_cast'],
     actionIds: ['cast'],
-    coverage: 'uncovered',
-    note: 'Magic mechanics are outside this slice; core-rules text retained verbatim. adaptation MG-01/02 are P1; spellbooks (100) and reliquary (46) listed in RULEBOOK_EXCLUDED.',
+    coverage: 'asserted',
+    note: 'Spellbook 1-slot inventory and reading rules wired in Item 199 Wave 3 (runtime/magic.ts); full 100-spellbook compendium remains in RULEBOOK_EXCLUDED.',
   },
   {
     id: 'CN-p021-02',
@@ -487,9 +544,10 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Magic · Casting Spells',
     text: 'Anyone can cast a spell by holding a Spellbook in both hands and reading it aloud, then adding a Fatigue to inventory. With time and safety, PCs can enhance a spell’s effect (more targets, greater power) at no extra cost. If Deprived or in danger (such as combat), the Warden may require a WIL save to avoid ill-effects; failure’s consequences match the intended effect, from added Fatigue to the Spellbook’s destruction, injury, or even death.',
     specRefs: ['MG-01'],
+    ruleIds: ['intent_cast', 'respond_player_roll'],
     actionIds: ['cast', 'save'],
-    coverage: 'uncovered',
-    note: 'Magic mechanics are outside this slice; core-rules text retained verbatim. adaptation MG-01/02 are P1; spellbooks (100) and reliquary (46) listed in RULEBOOK_EXCLUDED.',
+    coverage: 'asserted',
+    note: 'Wired in Item 199 Wave 3 (runtime/magic.ts + roll-response-wave3.ts): safe cast adds +1 Fatigue; combat or Deprived triggers cast-wil WIL save (fail = +2 Fatigue, 1d4 direct WIL loss, spellbook locked until safe long/week rest).',
   },
   {
     id: 'CN-p021-03',
@@ -528,6 +586,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     kind: 'table',
     title: '[PG] Marketplace · Armor',
     text: 'Shield (+1 Armor) 10 · Helmet (+1 Armor) 10 · Gambeson (+1 Armor) 15 · Brigandine (1 Armor, bulky) 20 · Chainmail (2 Armor, bulky) 40 · Plate (3 Armor, bulky) 60.',
+    ruleIds: ['intent_trade'],
     actionIds: ['trade'],
     evalIds: ['CN-IV-01', 'CN-IV-07'],
     coverage: 'asserted',
@@ -539,6 +598,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     kind: 'table',
     title: '[PG] Marketplace · Weapons',
     text: 'Dagger, Cudgel, Sickle, Staff, etc. (d6) 5 · Spear, Sword, Mace, Axe, Flail, etc. (d8) 10 · Halberd, War Hammer, Long Sword, etc. (d10, bulky) 20 · Sling (d6) 5 · Bow (d6, bulky) 20 · Crossbow (d8, bulky) 30.',
+    ruleIds: ['intent_trade'],
     actionIds: ['trade'],
     evalIds: ['CN-CM-03', 'CN-IV-07'],
     coverage: 'asserted',
@@ -550,6 +610,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     kind: 'table',
     title: '[PG] Marketplace · Transport',
     text: 'Cart (+4 slots, bulky) 30 · Wagon (+8 slots, slow) 200 · Horse (+4 slots) 75 · Mule (+6 slots, slow) 30 · Carriage Seat 5 · Ship’s Passage 10.',
+    ruleIds: ['intent_trade', 'intent_inventory'],
     actionIds: ['trade'],
     evalIds: ['CN-IV-03', 'CN-IV-07'],
     coverage: 'asserted',
@@ -561,6 +622,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     kind: 'table',
     title: '[PG] Marketplace · Upkeep & Recovery',
     text: 'Room & Board (per night) 10 · Private Room & Board (fits 4) 35 · Stable & Feed (per night) 5 · Medical Healing 50 · Rations (3 uses) 10 · Animal Feed (3 uses, bulky) 5.',
+    ruleIds: ['intent_trade', 'intent_rest'],
     actionIds: ['trade'],
     evalIds: ['CN-EX-04', 'CN-IV-07'],
     coverage: 'asserted',
@@ -575,7 +637,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     specRefs: ['MO-04'],
     actionIds: ['hire', 'trade'],
     evalIds: ['CN-IV-07'],
-    coverage: 'asserted',
+    coverage: 'uncovered',
     dataRefs: ['marketplace'],
   },
   {
@@ -584,6 +646,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     kind: 'table',
     title: '[PG] Marketplace · Gear',
     text: 'Air Bladder 5 · Antitoxin 20 · Bandages (3 uses) 30 · Bathing Goods (Soap, Perfume, etc.) 5 · Book 50 · Caltrops 10 · Card Deck 5 · Chain (10ft) 10 · Chalk (petty) 1 · Chest 25 · Chisel 5 · Common Agents (Glue, Grease, etc.) 10 · Common Tools (Hammer, Shovel, etc.) 10 · Compass 75 · Complex Instruments (Bagpipes, Fiddle, etc.) 50 · Containers (Sack, Waterskin, etc.) 10 · Cooking Gear (Pots, Utensils, etc.) 10 · Costume Gear (Face Paint, Disguise) 15 · Dowsing Rod 15 · Expeditionary Gear (Climbing Spikes, Pulley, etc.) 10 · Fire Oil 10 · Fishing Rod 10 · Games (Cards, Dice, etc.) 10 · Gloves (petty) 20 · Grappling Hook 25 · Lantern 10 · Mirror 5 · Net 10 · Oil Can (6 uses) 10 · Outdoor Comfort (Blanket, Hammock, etc.) 10 · Parchment (3 uses) 10 · Pole (10ft) 5 · Repellent (Wolfsbane, Mugwort, etc.) 10 · Rope (25ft) 5 · Sedative 30 · Sewing Kit 20 · Simple Instruments (Pipes, Lute, etc.) 10 · Smoking Pipe (petty) 15 · Specialized Tools (Ink, etc.) 20 · Spiked Boots 15 · Spyglass 40 · Tent (fits 2, bulky) 20 · Thieving Tools (Lockpick, Metal File, etc.) 25 · Torch (3 uses) 5 · Trap (d6 STR damage) 35 · Whistle (petty) 15 · Wilderness Clothes (Poncho, Cloak, etc.) (petty) 15.',
+    ruleIds: ['intent_trade', 'intent_use_item'],
     actionIds: ['trade', 'use-item'],
     evalIds: ['CN-IV-01', 'CN-IV-07'],
     coverage: 'asserted',
@@ -721,6 +784,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Principles for Wardens · Information',
     text: 'Provide useful information about the game world as the characters explore it. Players do not need to roll dice to learn about their circumstances. Be helpful and direct with your answers; respond honestly, describe consistently, and always let them know they can keep asking questions.',
     specRefs: ['SV-02'],
+    ruleIds: ['intent_examine', 'no_risk_act'],
     actionIds: ['examine'],
     evalIds: ['CN-SV-08'],
     coverage: 'asserted',
@@ -732,6 +796,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Principles for Wardens · Difficulty',
     text: 'Default to context and realism rather than numbers and mechanics. If something the players want to do is sincerely impossible, no roll will allow it. Is what the player describes, and how they leverage the situation, sensible? Let it happen. Saves cover a great deal of uncertain situations and are often all that is necessary for risky actions.',
     specRefs: ['SV-02'],
+    ruleIds: ['intent_save', 'no_risk_act'],
     actionIds: ['save'],
     evalIds: ['CN-SV-06', 'CN-SV-07'],
     coverage: 'asserted',
@@ -758,6 +823,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     kind: 'rule',
     title: '[PG] Principles for Wardens · Danger',
     text: 'The game world produces real risk of pain and death for the PCs. Telegraph serious danger when it is present; the more dangerous, the more obvious. Put traps in plain sight and let players take time to figure out a solution. Give players opportunities to solve problems and interact with the world.',
+    ruleIds: ['intent_save', 'intent_travel'],
     actionIds: ['save'],
     evalIds: ['CN-SV-09'],
     coverage: 'asserted',
@@ -785,12 +851,15 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Principles for Wardens · Die of Fate',
     text: 'Occasionally you will want an element of randomness (weather, unique character knowledge, etc.). In these situations, roll 1d6. A roll of 4 or more generally favors the players; 3 or under tends to mean bad luck for the PCs or their allies.',
     specRefs: ['MO-03'],
+    ruleIds: ['intent_fate'],
     actionIds: ['fate', 'die-of-fate'],
     evalIds: ['CN-SV-10'],
     coverage: 'asserted',
   },
 
   // PG · procedures (pages 32-36)
+  // Distance architecture note: PG p.64 / p.72 (~40ft torchlight dungeon move) is resolved room-to-room via pointcrawl passages (theater-of-the-mind within a room),
+  // whereas PG pp.74-75 wilderness route travel (1-7 Watches = distance + path + terrain) is deterministically enforced in data/region-policy.ts.
   {
     id: 'CN-p032-01',
     page: 32,
@@ -798,6 +867,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Dungeon Exploration · The Basics',
     text: 'The dungeon exploration cycle is divided into a series of Turns, Actions, and their consequences. On their turn, a character can move a distance equal to their torchlight’s perimeter (about 40ft) and perform one action. Players can use their action to move up to three times that distance, though that increases the chance of triggering a roll on the Dungeon Events table. The Warden should present obvious information about an area and its dangers freely and at no cost; moving quickly or without caution may increase the chance of a wandering monster, a trap, or an events-table roll. ("Dungeon" here can mean any dangerous locale: mansions, farmhouses, adventure sites, etc.)',
     specRefs: ['EX-01'],
+    ruleIds: ['intent_travel', 'intent_search'],
     actionIds: ['travel', 'search'],
     evalIds: ['CN-EX-01'],
     coverage: 'asserted',
@@ -809,6 +879,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Dungeon Exploration · Cycle',
     text: '① The Warden describes the surroundings and any immediate dangers (combat, traps, surprises); the players declare their intended movements and actions. ② The Warden resolves each character’s actions simultaneously, along with any actions already in progress (the Die of Fate is a useful tool when in doubt). ③ The players record any loss of resources and new conditions, the cycle restarts, and if appropriate the Warden rolls on the Dungeon Events table, keeping common sense in mind when interpreting the results.',
     specRefs: ['EX-01'],
+    ruleIds: ['intent_travel', 'intent_search', 'intent_rest'],
     actionIds: ['dungeon-event'],
     evalIds: ['CN-EX-01'],
     coverage: 'asserted',
@@ -832,6 +903,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Dungeon Exploration · Actions',
     text: 'Actions are any non-passive activities, such as searching for traps, forcing open a door, listening for danger, disarming a trap, engaging an enemy, casting a spell, dodging a trap, running away, or resting. Some actions have special rules, while others take multiple turns. Loud or noticeable actions may also draw the dungeon’s denizens.',
     specRefs: ['EX-01'],
+    ruleIds: ['intent_search', 'intent_rest', 'intent_travel'],
     actionIds: ['search', 'rest'],
     evalIds: ['CN-EX-01'],
     coverage: 'asserted',
@@ -843,6 +915,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Dungeon Exploration · Searching',
     text: 'A character can spend a turn performing an exhaustive search of one object or location in an area, revealing any relevant hidden treasure, traps, or secret doors. Larger rooms and difficult terrain may take a few turns. Searching a room first is a safer way to explore, but its steep cost is time.',
     specRefs: ['EX-02'],
+    ruleIds: ['intent_search'],
     actionIds: ['search'],
     evalIds: ['CN-EX-03'],
     coverage: 'asserted',
@@ -854,6 +927,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Dungeon Exploration · Resting',
     text: 'A character can spend a turn resting to restore all HP. Resting requires a light source and a safe location; present or oncoming danger makes rest impossible. Resting does not restore Fatigue, as it is impossible to safely Make Camp in a dungeon.',
     specRefs: ['EX-02'],
+    ruleIds: ['intent_rest'],
     actionIds: ['rest'],
     evalIds: ['CN-EX-04'],
     coverage: 'asserted',
@@ -865,6 +939,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Dungeon Exploration · Panic',
     text: 'A character surrounded by enemies, enveloped by darkness, or facing their greatest fears may experience panic. A WIL save is typically required to avoid losing control and becoming panicked. A panicked character must make a WIL save as an action on their turn to overcome it; a panicked character has 0 HP, does not act in the first round of combat, and all their attacks are impaired.',
     specRefs: ['EX-02'],
+    ruleIds: ['intent_save', 'intent_travel', 'respond_player_roll'],
     actionIds: ['save'],
     evalIds: ['CN-EX-05'],
     coverage: 'asserted',
@@ -876,6 +951,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Dungeon Exploration · Light',
     text: 'Torches and other radial light sources illuminate 40ft of dungeon, and beyond that only a dim outline of objects; torches last until put out by a character or their environment. A torch can be lit 3 times before permanently degrading; a lantern can be relit 6 times per oil can, but requires more inventory slots. Characters without a light source may panic until their situation is remedied.',
     specRefs: ['EX-03'],
+    ruleIds: ['intent_use_item', 'intent_travel', 'respond_player_roll'],
     actionIds: ['use-item'],
     evalIds: ['CN-EX-07'],
     coverage: 'asserted',
@@ -889,7 +965,8 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     specRefs: ['EX-03'],
     actionIds: ['save'],
     evalIds: ['CN-EX-03'],
-    coverage: 'asserted',
+    coverage: 'uncovered',
+    note: 'Locked/stuck doors and marching order mechanics are deferred to 0.6+.',
   },
   {
     id: 'CN-p032-10',
@@ -898,6 +975,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Dungeon Exploration · Traps',
     text: 'A cautious character should be presented with every bit of information that would let them avoid springing a trap; an unwitting character triggers a trap according to the fiction, or otherwise has a 2-in-6 chance. Traps can usually be detected by carefully searching a room. Trap damage is taken from Attributes (usually STR or DEX), not HP; Armor reduces it only when applicable (a shield would not reduce damage from noxious gas).',
     specRefs: ['EX-03'],
+    ruleIds: ['intent_travel', 'intent_search'],
     actionIds: ['search', 'trap-trigger'],
     evalIds: ['CN-EX-06'],
     coverage: 'asserted',
@@ -909,6 +987,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Wilderness Exploration · Watches',
     text: 'A day is divided into three Watches, called morning, afternoon, and night. Each character can choose one Wilderness Action per watch. If the characters split up, each group is treated as an independent entity.',
     specRefs: ['WD-01'],
+    ruleIds: ['intent_travel'],
     actionIds: ['travel', 'time-period-advance'],
     evalIds: ['CN-WD-01'],
     coverage: 'asserted',
@@ -920,6 +999,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Wilderness Exploration · Points',
     text: 'Potential destinations on a map are called Points. One or more watches may be required to journey between two points, depending on the path, terrain, weather, and party status. The party has a rough idea of the challenges involved, but rarely any specifics.',
     specRefs: ['WD-01'],
+    ruleIds: ['intent_travel'],
     actionIds: ['travel'],
     evalIds: ['CN-WD-01'],
     coverage: 'asserted',
@@ -931,6 +1011,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Wilderness Exploration · Travel Duration',
     text: 'Travel time is counted in watches (three eight-hour segments per day; since most parties spend the third watch resting, "days" can serve as shorthand). The distance between two points combines all penalties from the path, terrain, and weather difficulty tables, accounting for changes along the route; waterway travel refers to the surrounding terrain; especially vast terrain may add up to +2 watches. Weather, terrain, darkness, injured members, and other obstacles can impact or even block travel; the party may need to add Fatigue or expend resources to sustain their pace. Mounts, guides, and maps can increase speed or negate penalties.',
     specRefs: ['WD-01'],
+    ruleIds: ['intent_travel'],
     actionIds: ['travel'],
     evalIds: ['CN-WD-02'],
     coverage: 'asserted',
@@ -954,6 +1035,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Wilderness Exploration · Cycle',
     text: '① The Warden describes the current point or region and how the path, weather, terrain, or party status affects travel speed; the party plots or adjusts its course. ② Each member chooses a single Wilderness Action; the Warden narrates the results and rolls on the Wilderness Events table, and the party responds. ③ The players and Warden record any loss of resources and new conditions, and the cycle repeats.',
     specRefs: ['WD-02'],
+    ruleIds: ['intent_travel'],
     actionIds: ['wilderness-event'],
     evalIds: ['CN-WD-04'],
     coverage: 'asserted',
@@ -979,7 +1061,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     specRefs: ['WD-02'],
     actionIds: ['travel', 'wilderness-event'],
     evalIds: ['CN-WD-07'],
-    coverage: 'asserted',
+    coverage: 'uncovered',
   },
   {
     id: 'CN-p033-08',
@@ -990,7 +1072,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     specRefs: ['IV-02', 'WD-01'],
     actionIds: ['rest'],
     evalIds: ['CN-WD-06', 'CN-IV-06'],
-    coverage: 'asserted',
+    coverage: 'uncovered',
   },
   {
     id: 'CN-p033-09',
@@ -999,6 +1081,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Wilderness Exploration · Light',
     text: 'Torches and other radial light sources illuminate 40ft ahead of the party, and beyond that only a dim outline of objects. Characters without a light source may panic until their situation is remedied. Environmental conditions (sudden gusts of wind, dust, water, etc.) can easily blow out a torch.',
     specRefs: ['EX-03'],
+    ruleIds: ['intent_use_item', 'intent_travel'],
     actionIds: ['use-item'],
     evalIds: ['CN-EX-07'],
     coverage: 'asserted',
@@ -1010,6 +1093,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Wilderness Exploration · Light Sources',
     text: 'A torch can be lit 3 times before degrading. A lantern can be relit indefinitely but requires a separate oil can (6 uses).',
     specRefs: ['EX-03'],
+    ruleIds: ['intent_use_item'],
     actionIds: ['use-item'],
     evalIds: ['CN-EX-07'],
     coverage: 'asserted',
@@ -1021,6 +1105,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Wilderness Exploration · Travel',
     text: 'Travel begins. Obvious locations, features, and terrain of nearby areas are revealed according to their distance; this action is typically taken by the entire party as one. The party rolls 1d6 to see if they get lost, a risk that rises or falls with path Difficulty, maps, skills, and guides. If lost, the party may need to spend a Wilderness Action to recover their way; otherwise they reach the next point along their route.',
     specRefs: ['WD-03'],
+    ruleIds: ['intent_travel'],
     actionIds: ['travel', 'getting-lost'],
     evalIds: ['CN-WD-03'],
     coverage: 'asserted',
@@ -1034,7 +1119,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     specRefs: ['WD-03'],
     actionIds: ['search'],
     evalIds: ['CN-EX-03'],
-    coverage: 'asserted',
+    coverage: 'uncovered',
   },
   {
     id: 'CN-p033-13',
@@ -1045,7 +1130,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     specRefs: ['WD-03'],
     actionIds: ['use-item'],
     evalIds: ['CN-WD-06'],
-    coverage: 'asserted',
+    coverage: 'uncovered',
   },
   {
     id: 'CN-p033-14',
@@ -1054,6 +1139,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Wilderness Exploration · Make Camp',
     text: 'The party stops to set up camp in the wilds. Each member (and their mounts) consumes a Ration. A lookout rotation is set so the party can sleep unmolested; a smaller party may need to risk sleeping unguarded or switch off over multiple days. Party members who were able to rest remove all Fatigue from their inventory.',
     specRefs: ['WD-03', 'IV-02'],
+    ruleIds: ['intent_rest'],
     actionIds: ['rest'],
     evalIds: ['CN-WD-06'],
     coverage: 'asserted',
@@ -1065,6 +1151,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     title: '[PG] Terrain Difficulty',
     text: 'Easy (plains, plateaus, valleys): no penalty — safe areas for rest, fellow travelers, good visibility · Tough (forests, deserts, hills): +1 watch — wild animals, flooding, broken equipment, falling rocks, unsafe shelters, hunter’s traps · Perilous (mountains, jungles, swamp): +2 watches — quicksand, sucking mud, choking vines, unclean water, poisonous plants and animals, poor navigation.',
     specRefs: ['WD-01'],
+    ruleIds: ['intent_travel'],
     actionIds: ['travel'],
     evalIds: ['CN-WD-02'],
     coverage: 'asserted',
@@ -1078,7 +1165,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     specRefs: ['WD-02'],
     actionIds: ['weather-roll'],
     evalIds: ['CN-WD-05'],
-    coverage: 'asserted',
+    coverage: 'uncovered',
   },
   {
     id: 'CN-p034-03',
@@ -1089,7 +1176,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     specRefs: ['WD-02'],
     actionIds: ['weather-roll'],
     evalIds: ['CN-WD-05'],
-    coverage: 'asserted',
+    coverage: 'uncovered',
   },
   {
     id: 'CN-p034-04',
@@ -1100,7 +1187,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     specRefs: ['WD-02'],
     actionIds: ['weather-roll'],
     evalIds: ['CN-WD-05'],
-    coverage: 'asserted',
+    coverage: 'uncovered',
   },
   {
     id: 'CN-p035-01',
@@ -1111,7 +1198,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     specRefs: ['DT-01'],
     actionIds: ['rest'],
     evalIds: ['CN-SV-06'],
-    coverage: 'asserted',
+    coverage: 'uncovered',
   },
   {
     id: 'CN-p035-02',
@@ -1122,7 +1209,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     specRefs: ['DT-01'],
     actionIds: ['rest'],
     evalIds: ['CN-SV-06'],
-    coverage: 'asserted',
+    coverage: 'uncovered',
   },
   {
     id: 'CN-p035-03',
@@ -1133,7 +1220,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     specRefs: ['DT-01'],
     actionIds: ['save', 'trade'],
     evalIds: ['CN-SV-04'],
-    coverage: 'asserted',
+    coverage: 'uncovered',
   },
   {
     id: 'CN-p036-01',
@@ -1144,7 +1231,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     specRefs: ['DT-01'],
     actionIds: ['rest'],
     evalIds: ['CN-SV-06'],
-    coverage: 'asserted',
+    coverage: 'uncovered',
   },
   {
     id: 'CN-p036-02',
@@ -1155,7 +1242,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     specRefs: ['DT-01'],
     actionIds: ['consult'],
     evalIds: ['CN-SV-06'],
-    coverage: 'asserted',
+    coverage: 'uncovered',
   },
   {
     id: 'CN-p036-03',
@@ -1185,7 +1272,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     specRefs: ['DT-01', 'GR-01'],
     actionIds: ['consult'],
     evalIds: ['CN-SV-06'],
-    coverage: 'asserted',
+    coverage: 'uncovered',
   },
   {
     id: 'CN-p036-06',
@@ -1196,7 +1283,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
     specRefs: ['DT-01'],
     actionIds: ['consult'],
     evalIds: ['CN-SV-06'],
-    coverage: 'asserted',
+    coverage: 'uncovered',
   },
   // Backgrounds x20 (pages 37-136)
   // 5 pages per background: intro (flavor) / Names / Starting Gear / two d6 tables (row-level, re-expressed).
@@ -2153,24 +2240,24 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
   {
     id: 'CN-p222-01', page: 222, kind: 'rule', title: '[WG] Bonds and Omens · Introduction',
     text: 'Bonds and Omens provide new PCs with adventure hooks, starting gear, and abilities. Distinct from Backgrounds, they are equally useful for building a setting or even a complete adventure.',
-    specRefs: ['BO-01'], actionIds: ['examine'], evalIds: ['CN-CC-05', 'CN-CC-06'], coverage: 'asserted',
+    specRefs: ['BO-01'], actionIds: ['examine'], evalIds: ['CN-CC-05', 'CN-CC-06'], coverage: 'uncovered',
   },
   {
     id: 'CN-p223-01', page: 223, kind: 'rule', title: '[WG] Bonds',
     text: 'Bonds often tie a PC to another PC, the setting, and its characters. A PC resolves a Bond by discovering the truth behind its mysteries or solving its root cause, gaining Growth of some kind; the Warden may optionally create a new Bond. PCs are not required to resolve their Bonds. A Bond should: give an item (often petty) or a unique ability / encourage engagement with the setting / flesh out a character’s history without relying on specific Background events / provide a quest, opportunity, or plan of action.',
-    specRefs: ['BO-01'], actionIds: ['examine'], evalIds: ['CN-CC-05'], coverage: 'asserted',
+    specRefs: ['BO-01'], actionIds: ['examine'], evalIds: ['CN-CC-05'], coverage: 'uncovered',
   },
   {
     id: 'CN-p224-01', page: 224, kind: 'rule', title: '[WG] Omens',
     text: 'Omens are the seeds of a future adventure, premonitions of a future disaster, or the cause of a current problem. An Omen resolves when the characters reveal the truth behind its origin or resolve its dangers, yielding Growth for the party or an entangled individual. An ignored Omen should come to pass and wreak its havoc. An Omen should: never rely on a specific PC for relevance / always tell the characters something new about the setting / reveal a pattern or indicator that something terrible is going on.',
-    specRefs: ['BO-01'], actionIds: ['examine'], evalIds: ['CN-CC-06'], coverage: 'asserted',
+    specRefs: ['BO-01'], actionIds: ['examine'], evalIds: ['CN-CC-06'], coverage: 'uncovered',
   },
 
   // WG · combat (pages 225-226)
   {
     id: 'CN-p225-01', page: 225, kind: 'rule', title: '[WG] Combat · Introduction',
     text: 'Combat in Cairn is fast, hectic, and often lethal. Key features: Side Initiative (except the first round, when PCs must save DEX to secure their turn, each side acts together, with a side’s individual actions resolving simultaneously); attacks automatically hit (multiple attackers on the same foe keep only the highest dice result); Hit Protection and Scars (HP measures skill, stamina, resilience, and luck, refilling automatically when safe and comfortable — damage that reduces HP to exactly 0 gives a Scar, with positive or negative consequences); Critical Damage (damage below zero is subtracted from STR, and the target makes a STR save with their new score; on a fail, they are defeated).',
-    specRefs: ['CM-01', 'CM-03', 'SC-01', 'SC-02'], actionIds: ['attack', 'save'], evalIds: ['CN-CM-01', 'CN-CM-03', 'CN-SC-01', 'CN-SC-04'], coverage: 'asserted',
+    specRefs: ['CM-01', 'CM-03', 'SC-01', 'SC-02'], ruleIds: ['intent_attack', 'respond_player_roll'], actionIds: ['attack', 'save'], evalIds: ['CN-CM-01', 'CN-CM-03', 'CN-SC-01', 'CN-SC-04'], coverage: 'asserted',
   },
   {
     id: 'CN-p226-01', page: 226, kind: 'example', title: '[WG] Combat · Example',
@@ -2182,7 +2269,7 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
   {
     id: 'CN-p227-01', page: 227, kind: 'rule', title: '[WG] Dungeon Exploration · Principles',
     text: 'Always clarify what is about to happen (does that flaming barrel look stable or about to explode?); regularly restate the characters’ surroundings, position, and what their senses detect; describe obvious threats and NPCs first, then each room’s distinct, memorable objects; do not tell characters how to feel, only what is happening before their eyes; provide hints about what lies beyond the next corridor (odors, sounds, elevation); ensure players understand their place in the Dungeon Cycle (who has moved, who has not); the cost of exploration is paid in turns — lingering, acting without caution, making noise, or entering a new area risks a roll on the Dungeon Events table, and players should always know the cost.',
-    specRefs: ['EX-01'], actionIds: ['dungeon-event'], evalIds: ['CN-EX-02'], coverage: 'asserted',
+    specRefs: ['EX-01'], ruleIds: ['intent_travel', 'intent_search'], actionIds: ['dungeon-event'], evalIds: ['CN-EX-02'], coverage: 'asserted',
   },
   {
     id: 'CN-p228-01', page: 228, kind: 'example', title: '[WG] Dungeon Exploration · Example',
@@ -2194,17 +2281,17 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
   {
     id: 'CN-p229-01', page: 229, kind: 'rule', title: '[WG] Growth · Introduction',
     text: 'Cairn does not reward PCs for killing monsters, looting treasure, or exploring new places. Instead, a character’s unique experience in the world may alter their health, abilities, beliefs, bonds, and even their minds. With some notable exceptions (such as Scars), growth should always stem from a character’s experiences in the world, and can also depend on Downtime procedures (training, research, faction relationships).',
-    specRefs: ['GR-01'], actionIds: ['consult'], evalIds: ['CN-SV-06'], coverage: 'asserted',
+    specRefs: ['GR-01'], actionIds: ['consult'], evalIds: ['CN-SV-06'], coverage: 'uncovered',
   },
   {
     id: 'CN-p230-01', page: 230, kind: 'rule', title: '[WG] Growth · Principles for Growth',
     text: 'Growth is never arbitrary, but tied to a specific experience in the fiction; it is more important to become more interesting than more skilled; growth comes not from merely having an experience but from it affecting the character significantly; place opportunities for growth everywhere; characters grow as often in play as in Downtime; growth should foster further interaction with the world; growth is a logical result of actions, not a reward; it happens most often when a character interacts with something they do not understand; characters may change in ways they dislike, or gain abilities at a cost; Relics, treasure, factions, monsters, and important NPCs are excellent triggers; characters can change slowly or through significant cumulative experiences.',
-    specRefs: ['GR-01'], actionIds: ['consult'], evalIds: ['CN-SV-06'], coverage: 'asserted',
+    specRefs: ['GR-01'], actionIds: ['consult'], evalIds: ['CN-SV-06'], coverage: 'uncovered',
   },
   {
     id: 'CN-p231-01', page: 231, kind: 'rule', title: '[WG] Growth · Triggers',
     text: 'Growth can be assigned Triggers — significant turning points in a character’s life met with a permanent and related change. Good triggers depend on a character engaging in at least two of: a focused, consistent pattern of behavior around a single objective or course of action; taking an obvious risk with serious consequences, especially with an unknown outcome; interacting with a unique item, creature, or entity.',
-    specRefs: ['GR-01'], actionIds: ['consult'], evalIds: ['CN-SV-06'], coverage: 'asserted',
+    specRefs: ['GR-01'], actionIds: ['consult'], evalIds: ['CN-SV-06'], coverage: 'uncovered',
   },
   {
     id: 'CN-p232-01', page: 232, kind: 'example', title: '[WG] Growth · Example of Triggers & Growth',
@@ -2216,44 +2303,44 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
   {
     id: 'CN-p233-01', page: 233, kind: 'rule', title: '[WG] Knowledge And Perception · Introduction',
     text: 'Cairn includes no mechanics for knowledge or expertise; a character is assumed to have the necessary knowledge so long as it can be justified in the fiction. Likewise there are no mechanics governing perception or "detecting" details; the Warden should provide unlimited relevant information about every detail a character can perceive with their basic senses.',
-    specRefs: ['SV-02'], actionIds: ['examine'], evalIds: ['CN-SV-08'], coverage: 'asserted',
+    specRefs: ['SV-02'], ruleIds: ['intent_examine', 'no_risk_act'], actionIds: ['examine'], evalIds: ['CN-SV-08'], coverage: 'asserted',
   },
   {
     id: 'CN-p234-01', page: 234, kind: 'rule', title: '[WG] Knowledge And Perception · Knowledge',
     text: 'Character knowledge is limited only by what elements in the fiction can explain (a character from the slums may better track a target hiding there). With no justifiable knowledge, a character simply knows nothing; the Warden may roll the Die of Fate to see if they have a chance of knowing something — the higher the result, the more they reasonably know. Relics: a newly acquired, unfamiliar Relic can be studied (a Downtime action) or experimented with (dangerous, possibly requiring a WIL save), though it is often more interesting to let the player ask questions and eventually simply tell them how it works.',
-    specRefs: ['SV-02', 'MO-03'], actionIds: ['examine', 'fate'], evalIds: ['CN-SV-08', 'CN-SV-10'], coverage: 'asserted',
+    specRefs: ['SV-02', 'MO-03'], ruleIds: ['intent_examine', 'intent_fate'], actionIds: ['examine', 'fate'], evalIds: ['CN-SV-08', 'CN-SV-10'], coverage: 'asserted',
   },
   {
     id: 'CN-p235-01', page: 235, kind: 'rule', title: '[WG] Knowledge And Perception · Perception',
     text: 'When informing players what their PCs can perceive, provide maximal sensory information about the objects, characters, dangers, and interactive elements present. Consider what limiting their knowledge gains — do secrets create interesting choices or questions, or give players a sense of control? The answer is almost always no. Players should feel consequences are earned and deserved; true agency comes from providing everything needed to make an interesting decision. Example: a hive of bees, a man under a tree (an illusion), and a sword on the ground (guarded by bloodvines) — the Warden should tell the PCs exactly what they see, hear, and smell, and warn them before they trigger danger.',
-    specRefs: ['SV-02'], actionIds: ['examine'], evalIds: ['CN-SV-08', 'CN-SV-09'], coverage: 'asserted',
+    specRefs: ['SV-02'], ruleIds: ['intent_examine', 'no_risk_act'], actionIds: ['examine'], evalIds: ['CN-SV-08', 'CN-SV-09'], coverage: 'asserted',
   },
 
   // WG · npc-tables (pages 236-240)
   {
     id: 'CN-p236-01', page: 236, kind: 'table', title: '[WG] NPC Tables · Names(3×d20)',
     text: 'Table 1: 1 Alaric · 2 Carver · 3 Cleaver · 4 Darnel · 5 Eoin · 6 Evander · 7 Glyph · 8 Hemlock · 9 Herald · 10 Lisbeth · 11 Lucian · 12 Luna · 13 Lysander · 14 Marius · 15 Mend · 16 Milo · 17 Neria · 18 Pan · 19 Quill · 20 Seraphine. Table 2: 1 Ainsley · 2 Azura · 3 Brave · 4 Callan · 5 Cedric · 6 Crow · 7 Finch · 8 Gunnar · 9 Harper · 10 Liora · 11 Lira · 12 Lorelai · 13 Lysandra · 14 Marcellus · 15 Shade · 16 Shroud · 17 Spade · 18 Spike · 19 Tanner · 20 Thyme. Table 3: 1 Alder · 2 Alistair · 3 Caius · 4 Dain · 5 Dax · 6 Dorian · 7 Godric · 8 Harkin · 9 Hildred · 10 Kael · 11 Kavi · 12 Mariner · 13 Nazira · 14 Onyx · 15 Rolan · 16 Rush · 17 Sky · 18 Storm · 19 Taros · 20 Thaddeus.',
-    specRefs: ['NP-01'], actionIds: ['encounter-spawn'], evalIds: ['CN-CC-03'], coverage: 'asserted', dataRefs: ['npc-tables'],
+    specRefs: ['NP-01'], ruleIds: ['start', 'intent_travel', 'intent_consult'], actionIds: ['encounter-spawn'], evalIds: ['CN-CC-03', 'CN-RE-02', 'CN-DG-02'], coverage: 'asserted', dataRefs: ['npc-tables'],
   },
   {
     id: 'CN-p237-01', page: 237, kind: 'table', title: '[WG] NPC Tables · Quirks(d20)',
     text: '1 Alert · 2 Bald · 3 Bright Eyes · 4 Broad Face · 5 Crooked Teeth · 6 Gaunt · 7 Good Posture · 8 Grimy · 9 Harsh Voice · 10 Heavy Brow · 11 Limps · 12 Missing Ear · 13 Muscular · 14 Notable Hair · 15 Pleasant Voice · 16 Squints · 17 Strong · 18 Thick Eyebrows · 19 Tired · 20 Young.',
-    specRefs: ['NP-01'], coverage: 'inline', dataRefs: ['npc-tables'],
+    specRefs: ['NP-01'], ruleIds: ['start', 'intent_travel', 'intent_consult'], evalIds: ['CN-CC-03', 'CN-RE-02', 'CN-DG-02'], coverage: 'asserted', dataRefs: ['npc-tables'],
   },
   {
     id: 'CN-p238-01', page: 238, kind: 'table', title: '[WG] NPC Tables · Background(d20)',
     text: '1 Academic · 2 Assassin · 3 Blacksmith · 4 Farmer · 5 General · 6 Gravedigger · 7 Guard · 8 Healer · 9 Jailer · 10 Laborer · 11 Lord · 12 Merchant · 13 Monk · 14 Mystic · 15 Outlander · 16 Peddler · 17 Politician · 18 Spy · 19 Thief · 20 Thug.',
-    specRefs: ['NP-01'], coverage: 'inline', dataRefs: ['npc-tables'],
+    specRefs: ['NP-01'], ruleIds: ['start', 'intent_travel', 'intent_consult'], evalIds: ['CN-CC-03', 'CN-RE-02', 'CN-DG-02'], coverage: 'asserted', dataRefs: ['npc-tables'],
   },
   {
     id: 'CN-p239-01', page: 239, kind: 'table', title: '[WG] NPC Tables · Goals(d20)',
     text: '1 Ascension · 2 Cleansing · 3 Conservation · 4 Defense · 5 Domination · 6 Enrichment · 7 Expansion · 8 Freedom · 9 Healing · 10 Integration · 11 Justice · 12 Peace · 13 Power · 14 Preservation · 15 Purification · 16 Redemption · 17 Revenge · 18 Survival · 19 Unity · 20 Wealth.',
-    specRefs: ['NP-01'], coverage: 'inline', dataRefs: ['npc-tables'],
+    specRefs: ['NP-01'], ruleIds: ['start', 'intent_travel', 'intent_consult'], evalIds: ['CN-CC-03', 'CN-RE-02', 'CN-DG-02'], coverage: 'asserted', dataRefs: ['npc-tables'],
   },
   {
     id: 'CN-p240-01', page: 240, kind: 'table', title: '[WG] NPC Tables · Traits(Virtues/Vices d20)',
     text: 'Virtues: 1 Cautious · 2 Compassionate · 3 Connected · 4 Courageous · 5 Disciplined · 6 Discreet · 7 Honest · 8 Intelligent · 9 Judicious · 10 Loyal · 11 Methodical · 12 Meticulous · 13 Polite · 14 Popular · 15 Pragmatic · 16 Resourceful · 17 Suave · 18 Shrewd · 19 Tenacious · 20 Witty. Vices: 1 Aloof · 2 Corrupt · 3 Craven · 4 Cruel · 5 Cynical · 6 Deceptive · 7 Greedy · 8 Impulsive · 9 Incompetent · 10 Inflexible · 11 Manipulative · 12 Mercurial · 13 Naive · 14 Pedantic · 15 Ruthless · 16 Sarcastic · 17 Selfish · 18 Stubborn · 19 Vain · 20 Xenophobic.',
-    specRefs: ['NP-01'], coverage: 'inline', dataRefs: ['npc-tables'],
+    specRefs: ['NP-01'], ruleIds: ['start', 'intent_travel', 'intent_consult'], evalIds: ['CN-CC-03', 'CN-RE-02', 'CN-DG-02'], coverage: 'asserted', dataRefs: ['npc-tables'],
   },
 
   // WG · saves (pages 241-246)
@@ -2266,12 +2353,12 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
   {
     id: 'CN-p242-01', page: 242, kind: 'rule', title: '[WG] Saves · When To Save',
     text: 'A PC should save in three common circumstances: to avoid the negative consequences of a risky action; when acting in opposition to another PC, NPC, or creature; and when aiding one or more characters in a risky action.',
-    specRefs: ['SV-01'], actionIds: ['save'], evalIds: ['CN-SV-01'], coverage: 'asserted',
+    specRefs: ['SV-01'], ruleIds: ['intent_save'], actionIds: ['save'], evalIds: ['CN-SV-01'], coverage: 'asserted',
   },
   {
     id: 'CN-p243-01', page: 243, kind: 'rule', title: '[WG] Saves · Save Principles',
     text: 'When in doubt, ask whether the party has the time, resources, skills, or advantages to solve the problem — "no" usually means a save, "maybe" might mean a Die of Fate roll. You can say "no" but offer alternatives. Character death should never be a surprise; make the stakes clear when risk is fatal. Always provide several viable options. Save results need not be binary — tailor them to the total of investment, foresight, resources, and skills. Be transparent — not by revealing all the world’s secrets, but by giving each player the most information their character would have. Skip the roll when narration alone resolves it. Replace multiple rolls with a single roll.',
-    specRefs: ['SV-02', 'MO-03'], actionIds: ['save', 'fate'], evalIds: ['CN-SV-06', 'CN-SV-07', 'CN-SV-08', 'CN-SV-09'], coverage: 'asserted',
+    specRefs: ['SV-02', 'MO-03'], ruleIds: ['intent_save', 'intent_fate', 'no_risk_act'], actionIds: ['save', 'fate'], evalIds: ['CN-SV-06', 'CN-SV-07', 'CN-SV-08', 'CN-SV-09'], coverage: 'asserted',
   },
   {
     id: 'CN-p244-01', page: 244, kind: 'example', title: '[WG] Saves · Traditional Saves (STR/DEX/WIL Examples)',
@@ -2293,12 +2380,12 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
   {
     id: 'CN-p247-01', page: 247, kind: 'rule', title: '[WG] Variable Difficulty · Introduction',
     text: 'Cairn encourages players to overcome problems by asking questions, thinking critically, and working within the fiction to curry advantage. The following principles and examples help Wardens create consistent, fair rulings that both challenge and reward effort.',
-    specRefs: ['SV-02'], actionIds: ['save'], evalIds: ['CN-SV-07'], coverage: 'asserted',
+    specRefs: ['SV-02'], ruleIds: ['intent_save', 'no_risk_act'], actionIds: ['save'], evalIds: ['CN-SV-07'], coverage: 'asserted',
   },
   {
     id: 'CN-p248-01', page: 248, kind: 'rule', title: '[WG] Variable Difficulty · Principles',
     text: 'Reward thinking outside the box (mitigated risk, new knowledge, growth); modify outcomes according to the effort put in; emphasize fictional consequences rather than mechanical buffs; many dangers can be mitigated or extinguished given time, effort, and skill — if there is no real risk, skip the roll; and create situations that emphasize non-mechanical solutions.',
-    specRefs: ['SV-02'], actionIds: ['save'], evalIds: ['CN-SV-06', 'CN-SV-07'], coverage: 'asserted',
+    specRefs: ['SV-02'], ruleIds: ['intent_save', 'no_risk_act'], actionIds: ['save'], evalIds: ['CN-SV-06', 'CN-SV-07'], coverage: 'asserted',
   },
   {
     id: 'CN-p249-01', page: 249, kind: 'example', title: '[WG] Variable Difficulty · Examples',
@@ -2315,12 +2402,104 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
   {
     id: 'CN-p251-01', page: 251, kind: 'rule', title: '[WG] Wilderness Exploration · Overview',
     text: 'In Cairn, wilderness exploration and travel is mostly abstract, hand-waving away the minutiae of the journey while still giving the party ample opportunity for interactivity and character agency.',
-    specRefs: ['WD-01'], actionIds: ['travel'], evalIds: ['CN-WD-01'], coverage: 'asserted',
+    specRefs: ['WD-01'], ruleIds: ['intent_travel'], actionIds: ['travel'], evalIds: ['CN-WD-01'], coverage: 'asserted',
   },
   {
     id: 'CN-p251-02', page: 251, kind: 'example', title: '[WG] Wilderness Exploration · Exploration Example',
     text: 'Example: Escorting an NPC across grassland to a valley keep (Easy terrain, Trail all the way, one day). The Warden rolls weather (cloudy, light breeze, no effect); each watch the party rolls 1d6 for getting lost and the Warden rolls Wilderness Events. Watch 1 Travel (not lost; Sign: distant glint like a spyglass). Watch 2 Travel (not lost; Environment: worsening weather, mud adds +1 Watch, forcing camp in the open). Watch 3 Make Camp (consume rations, set watch; Sign: distant campfire, someone is following).',
     specRefs: ['WD-01', 'WD-02', 'WD-03'], coverage: 'inline',
+  },
+
+  // WG · forest-seeds (pages 252-259; Item 212 Forestcrawl)
+  {
+    id: 'CN-p252-01', page: 252, kind: 'rule', title: '[WG] Forest Seeds · Forestcrawls & Exploring the Wood',
+    text: 'A forestcrawl explores a forested area through branching trails connecting scattered clearings and points of interest, replacing stone walls with porous woodland where characters can take shortcuts, go off-trail, or climb trees at a cost. Follow Dungeon exploration procedures but use Wilderness Events instead of Dungeon Events; off-trail travel brings clear costs (extra time, effort, tools, danger) and triggers an automatic Wilderness Events roll. Points sit close together (a small 10-15 POI forest on clearly marked trails takes about one Watch); judge daylight, suitable shelter for rest, and canopy darkness dangers from the fiction.',
+    specRefs: ['FR-02'], ruleIds: ['start', 'intent_travel', 'intent_search', 'intent_rest'], actionIds: ['travel', 'search', 'rest', 'wilderness-event'], evalIds: ['CN-FR-01', 'CN-FR-05', 'CN-FR-09', 'CN-FR-10', 'CN-FR-11', 'CN-FR-12', 'CN-FR-13', 'CN-FR-14'], coverage: 'asserted',
+  },
+  {
+    id: 'CN-p253-01', page: 253, kind: 'rule', title: '[WG] Forest Seeds · Creating a Forest',
+    text: 'Six-step forest generation procedure using d6 and d20 dice (ideally 6d6 and 2d20): (1) Describe the forest, (2) Describe the spirit of the forest, (3) Create the forest POIs, (4) Create the forest trails, (5) Create forest encounters, and (6) Name the forest.',
+    specRefs: ['FR-01'], ruleIds: ['start'], actionIds: ['start'], evalIds: ['CN-FR-02', 'CN-FR-03', 'CN-FR-04'], coverage: 'asserted',
+  },
+  {
+    id: 'CN-p254-01', page: 254, kind: 'rule', title: '[WG] Forest Seeds · Forest Landmarks & Canopy Orientation',
+    text: 'Forest descriptions capture outside perception and distinctive natural traits. Landmarks help travelers navigate dense foliage: most forest landmarks are visible only by climbing a tree, though a few tower above the green and some are heard rather than seen.',
+    specRefs: ['FR-02'], ruleIds: ['start', 'intent_search', 'intent_save'], actionIds: ['start', 'search', 'save'], evalIds: ['CN-FR-02', 'CN-FR-11'], coverage: 'asserted',
+  },
+  {
+    id: 'CN-p254-02', page: 254, kind: 'table', title: '[WG] Forest Seeds · Forest Description(d20)',
+    text: 'Roll 1d20 per column and combine. Col A: 1 Barren · 2 Crystalline · 3 Diseased · 4 Dying · 5 Flowering · 6 Glowing · 7 Hallowed · 8 Mossy · 9 Murky · 10 Perilous · 11 Petrified · 12 Polluted · 13 Primeval · 14 Scorched · 15 Secluded · 16 Suffocating · 17 Timeless · 18 Uncharted · 19 Unspoilt · 20 Winding. Col B: 1 Ancient · 2 Awakening · 3 Buzzing · 4 Decaying · 5 Flooded · 6 Foggy · 7 Frigid · 8 Frozen · 9 Fungal · 10 Hidden · 11 Infested · 12 Misty · 13 Mossy · 14 Overgrown · 15 Sacred · 16 Secluded · 17 Silent · 18 Smoldering · 19 Sunlit · 20 Wild.',
+    specRefs: ['FR-01'], ruleIds: ['start'], dataRefs: ['forest-seeds'], evalIds: ['CN-FR-02'], coverage: 'asserted',
+  },
+  {
+    id: 'CN-p255-01', page: 255, kind: 'rule', title: '[WG] Forest Seeds · The Spirit of the Forest',
+    text: 'The Wood acts as a single living entity linked through thorn and branch, with plants and animals as its limbs and resident creatures as its blood defending its bounds. Its Traits and Forest Agenda establish the general attitude of creatures inside and what the forest wants as a whole.',
+    specRefs: ['FR-01'], ruleIds: ['start', 'intent_travel', 'intent_consult', 'intent_search'], actionIds: ['start', 'travel', 'consult', 'search'], evalIds: ['CN-FR-02', 'CN-FR-12'], coverage: 'asserted',
+  },
+  {
+    id: 'CN-p255-02', page: 255, kind: 'table', title: '[WG] Forest Seeds · Spirit Traits(d20)',
+    text: 'Roll 1d20 per column. Virtues: 1 Adaptive · 2 Balanced · 3 Brave · 4 Clever · 5 Cultivating · 6 Empathic · 7 Enduring · 8 Graceful · 9 Hardy · 10 Harmonious · 11 Independent · 12 Learned · 13 Nurturing · 14 Observant · 15 Purifying · 16 Resolute · 17 Sensible · 18 Sharp · 19 Stable · 20 Trusting. Vices: 1 Aggressive · 2 Aloof · 3 Covetous · 4 Detached · 5 Dominating · 6 Doubtful · 7 Invasive · 8 Judgmental · 9 Naive · 10 Obscuring · 11 Overzealous · 12 Parasitic · 13 Passive · 14 Polluting · 15 Predatory · 16 Prideful · 17 Rigid · 18 Scatterbrained · 19 Selfish · 20 Territorial.',
+    specRefs: ['FR-01'], ruleIds: ['start'], dataRefs: ['forest-seeds'], evalIds: ['CN-FR-02'], coverage: 'asserted',
+  },
+  {
+    id: 'CN-p255-03', page: 255, kind: 'table', title: '[WG] Forest Seeds · Forest Agenda(d20)',
+    text: 'Roll 1d20 per column. Goal: 1 Abundance · 2 Awakening · 3 Balance · 4 Cleansing · 5 Conservation · 6 Defense · 7 Discovery · 8 Emancipation · 9 Enrichment · 10 Evolution · 11 Expansion · 12 Harmony · 13 Healing · 14 Integration · 15 Justice · 16 Metamorphosis · 17 Purification · 18 Rebirth · 19 Tranquility · 20 Unity. Obstacle: 1 Agreements · 2 Belief · 3 Contamination · 4 Disease · 5 Exploitation · 6 Fragmentation · 7 Frailty · 8 Greed · 9 Ignorance · 10 Infestation · 11 Invasion · 12 Isolation · 13 Leadership · 14 Oppression · 15 Pollution · 16 Scarcity · 17 Stasis · 18 Turmoil · 19 Vulnerability · 20 Vulnerability.',
+    specRefs: ['FR-01'], ruleIds: ['start', 'intent_consult', 'intent_search'], dataRefs: ['forest-seeds'], evalIds: ['CN-FR-02', 'CN-FR-12'], coverage: 'asserted',
+  },
+  {
+    id: 'CN-p256-01', page: 256, kind: 'rule', title: '[WG] Forest Seeds · Create Forest POIs',
+    text: 'Drop 8-12 d6 on the page (ignoring off-page dice) to place Points of Interest, classify each die by the Forest Die Drop Table, pick two opposite border points as Entrance and Exit, number sequentially from Entrance to Exit, and filter each clearing table result through earlier forest traits.',
+    specRefs: ['FR-01'], ruleIds: ['start'], actionIds: ['start'], evalIds: ['CN-FR-02', 'CN-FR-03'], coverage: 'asserted',
+  },
+  {
+    id: 'CN-p256-02', page: 256, kind: 'table', title: '[WG] Forest Seeds · Forest Die Drop(d6)',
+    text: 'd6 POI category: 1 Monster · 2-3 Ruins · 4 Shelter · 5-6 Hazard.',
+    specRefs: ['FR-01'], ruleIds: ['start'], dataRefs: ['forest-seeds'], evalIds: ['CN-FR-02'], coverage: 'asserted',
+  },
+  {
+    id: 'CN-p257-01', page: 257, kind: 'rule', title: '[WG] Forest Seeds · Trail Types & Draw Trails',
+    text: 'Three trail kinds: Standard (obvious well-trod thick line), Hidden (omitted from known maps; discovery always requires a cost; dashed line), and Conditional (blocked or requiring specialized tools, climbing gear, boat, map, or guide; crossed line). Draw 1-4 paths per point with loops, branching paths, dead-ends, shortcuts, and non-planar crossed intersections without points between; trace named multi-POI trails spanning 3-4 points.',
+    specRefs: ['FR-01', 'FR-02'], ruleIds: ['start', 'intent_travel', 'intent_search', 'intent_save', 'respond_player_roll'], actionIds: ['travel', 'search', 'save', 'player-roll'], evalIds: ['CN-FR-05', 'CN-FR-06', 'CN-FR-07', 'CN-FR-08'], coverage: 'asserted',
+  },
+  {
+    id: 'CN-p257-02', page: 257, kind: 'table', title: '[WG] Forest Seeds · Trail Types & Markers(d20)',
+    text: 'Roll 1d20 per column. Type: 1 Animal Path · 2 Bandit\'s Run · 3 Bouldered Way · 4 Cloistered Grove · 5 Deer Crossing · 6 Dry Riverbed · 7 Fae Passage · 8 Farm Trail · 9 Foraging Path · 10 Hunter\'s Track · 11 King\'s March · 12 Merchant\'s Road · 13 Old Logging Road · 14 Orchard Path · 15 Pilgrim\'s Footpath · 16 Spore Saturated · 17 Sticky Sap Path · 18 Trail Tree · 19 Treeline Heights · 20 War Route. Marker: 1 Bear Rubbings · 2 Bent Trees · 3 Claw Marks · 4 Damaged Flora · 5 Deer Tracks · 6 Distant Singing · 7 Faint Laughter · 8 Fox Prints · 9 Fresh Spiderwebs · 10 Giant Feathers · 11 Glowing Toadstools · 12 Muted Bells · 13 Peripheral Images · 14 Rabbit Droppings · 15 Serpent Traces · 16 Smoke · 17 Stillness · 18 Stone Piles · 19 Swaying Plants · 20 Tree Carvings.',
+    specRefs: ['FR-01'], ruleIds: ['start', 'intent_travel'], dataRefs: ['forest-seeds'], evalIds: ['CN-FR-02', 'CN-FR-05'], coverage: 'asserted',
+  },
+  {
+    id: 'CN-p257-03', page: 257, kind: 'table', title: '[WG] Forest Seeds · Forest Monsters & Activities(d20)',
+    text: 'Roll 1d20 per column. Monster: 1 Bandit · 2 Blink Dog · 3 Blood Elk · 4 Centaur · 5 Dryad · 6 Ettin · 7 Gargoyle · 8 Green Dragon · 9 Grizzly Bear · 10 Killer Bees · 11 Naga · 12 Night Cat · 13 Owlbear · 14 Pixie · 15 Skeleton · 16 Treant · 17 Unicorn · 18 Will-o-Wisp · 19 Wolf · 20 Wood Troll. Activity: 1 Burrowing · 2 Burying · 3 Destroying · 4 Devouring · 5 Dying · 6 Fighting · 7 Foraging · 8 Guarding · 9 Hiding · 10 Hunting · 11 Killing · 12 Mating · 13 Mourning · 14 Patrolling · 15 Prowling · 16 Recuperating · 17 Scouting · 18 Stalking · 19 Torturing · 20 Trapped.',
+    specRefs: ['FR-01'], ruleIds: ['start', 'intent_travel', 'intent_search'], dataRefs: ['forest-seeds'], evalIds: ['CN-FR-02', 'CN-FR-10'], coverage: 'asserted',
+  },
+  {
+    id: 'CN-p257-04', page: 257, kind: 'table', title: '[WG] Forest Seeds · Forest Ruins & Features(d20)',
+    text: 'Roll 1d20 per column. Ruin: 1 Abandoned Manor · 2 Broken Sundial · 3 Chipped Bell Tower · 4 Collapsed Megalith · 5 Crumbled Watchtower · 6 Decomposed Canoes · 7 Entangled Pavilion · 8 Exposed Workshop · 9 Flooded Monastery · 10 Moldering Farmhouse · 11 Neglected Shrine · 12 Overrun Estate · 13 Petrified Campsite · 14 Rotted Mill · 15 Ruined Cloister · 16 Rusted Market · 17 Shattered Bridge · 18 Splintered Obelisk · 19 Sunken Gazebo · 20 Toppled Statue. Feature: 1 A Forest Spirit, Ready to Die · 2 A Hag, Foraging for Ingredients · 3 A Mirror of Itself · 4 A Self-Obsessed Sprite · 5 A Silent, Ghostly Concert · 6 A Very Tiny Ruined Village · 7 Bound by an Unbreakable Curse · 8 Bound Creature · 9 Broken Portal · 10 Fresh Corpses · 11 Hidden Cache · 12 Hooded Men Completing a Ritual · 13 Inaudible Whispers from All Directions · 14 Marked by Battles Of Yore · 15 Overrun with Unusual Flora · 16 Realistic Toy Soldiers · 17 Remnants of a Failed Ritual · 18 The Veil Between Worlds Is Thin · 19 Visions of the Past · 20 Warded Grounds.',
+    specRefs: ['FR-01'], ruleIds: ['start', 'intent_travel', 'intent_search'], dataRefs: ['forest-seeds'], evalIds: ['CN-FR-02'], coverage: 'asserted',
+  },
+  {
+    id: 'CN-p257-05', page: 257, kind: 'table', title: '[WG] Forest Seeds · Forest Shelters & Features(d20)',
+    text: 'Roll 1d20 per column. Shelter: 1 Bandit Hideout · 2 Falconer\'s Tower · 3 Fishing Hut · 4 Forgotten Ruins · 5 Hermit\'s Cabin · 6 Hidden Village · 7 Hillside Cave · 8 Hollow Tree · 9 Hunter\'s Lodge · 10 Hut with Legs · 11 Ivy-Wrapped Tower · 12 Lean-To · 13 Lumber Site · 14 Monastic Retreat · 15 Mossy Pool · 16 Night Market · 17 Pale Folk Stable · 18 Ranger\'s Outpost · 19 Smoky Cabin · 20 Tattered Windmill. Feature: 1 Abandoned, for Now · 2 Attracts Wild Beasts · 3 Built in Defiance of Customs · 4 Constructed Within a Giant Tree · 5 Forest-Knight Offers a Challenge · 6 Guarded by Trained Animals · 7 Haunted by Unhelpful Ghosts · 8 Hides a Powerful Artifact · 9 Hunting Is Forbidden · 10 Inhabited by a Supernatural Entity · 11 Occupied by Army Deserters · 12 Overrun with Cultists · 13 Pale Folk Dinner Locale · 14 Parasitic Foliage · 15 Pig Folk Hunting Grounds · 16 Popular with Smugglers · 17 Presents a Ready Meal · 18 Protected by a Playful Spirit · 19 Site of an Ancient Murder · 20 Thieves\' Camp.',
+    specRefs: ['FR-01'], ruleIds: ['start', 'intent_travel', 'intent_rest'], dataRefs: ['forest-seeds'], evalIds: ['CN-FR-02', 'CN-FR-11'], coverage: 'asserted',
+  },
+  {
+    id: 'CN-p257-06', page: 257, kind: 'table', title: '[WG] Forest Seeds · Forest Hazards & Features(d20)',
+    text: 'Roll 1d20 per column. Hazard: 1 Animal Trap · 2 Bog Shadows · 3 Bone Orchard · 4 Bramble Tunnels · 5 Frozen Troll · 6 Giant Spider Nest · 7 Insect Swarm · 8 Moving Thickets · 9 Poisonous Plants · 10 Psychic Fog · 11 Sap Trap · 12 Sleeping Giant · 13 Slippery Moss · 14 Slow Quicksand · 15 Spiked Pit · 16 Stinging Nettles · 17 Thorny Thickets · 18 Toxic Spores · 19 Troll Den · 20 Unstable Ground. Feature: 1 A Pet Basilisk · 2 A Spell Gone Wrong · 3 Animated Armor · 4 Bird Spies · 5 Bleeding Trees · 6 Ghosts Trapped in Crystal · 7 Giant Rodent Feeding Grounds · 8 Highly Localized Weather · 9 Howling Stones · 10 Injured Creature · 11 Invisible Webs · 12 Living Scarecrows · 13 Memory Stealers · 14 Mimic Vines · 15 Paths that Change Randomly · 16 Scavengers that Wait · 17 Watchful Dead · 18 Tracks Erased by Mist · 19 Trees that Grow From Bones · 20 Will-o-Wisps Congregate.',
+    specRefs: ['FR-01', 'FR-02'], ruleIds: ['start', 'intent_travel', 'intent_search', 'intent_save'], dataRefs: ['forest-seeds'], evalIds: ['CN-FR-02', 'CN-FR-11'], coverage: 'asserted',
+  },
+  {
+    id: 'CN-p258-01', page: 258, kind: 'example', title: '[WG] Forest Seeds · Example Forest Overview',
+    text: 'Worked example forest: Diseased, Frozen; Denizens Stable, Territorial; Agenda Purification vs Infestation. Pact between forest witch Anglwyst and champion Sweeney divided the Wood; after Anglwyst died, a rogue spell spread the Withering.',
+    specRefs: ['FR-01'], coverage: 'inline',
+  },
+  {
+    id: 'CN-p259-01', page: 259, kind: 'example', title: '[WG] Forest Seeds · Example Forest Trails & POIs (1-9)',
+    text: 'Worked example trails (Old Logging Road cliff barrier, Treeline Heights stone piles, Foraging Path distant singing, Dry Riverbed spiderwebs, Hunter\'s Track) connecting 9 POIs from #1 Diseased Campsite [Entrance] through #3 Sweeney\'s Cabin (hidden tunnel to #4) and #6 Gray Sanctuary (four-trail Heart Tree hub) to #9 Fishing Hut [Exit].',
+    specRefs: ['FR-01', 'FR-02'], coverage: 'inline',
+  },
+  {
+    id: 'CN-p259-02', page: 259, kind: 'table', title: '[WG] Forest Seeds · Forest Encounters(d6)',
+    text: 'Six forest encounters (d6): 1 A tiny bearded man argues with a squawking raven holding something shiny · 2 A dryad sits atop a stone, purple fungus lining her arms, violence in her eyes · 3 A patch of quicksand disguised as soft ground beside a broken spool of rope · 4 A snarling pack of wolves surround a fresh kill · 5 Wild berries grow in abundance, untouched even by birds · 6 A trap, hastily set and poorly concealed, smelling strongly of urine.',
+    specRefs: ['FR-02'], ruleIds: ['intent_travel', 'intent_search', 'intent_rest'], dataRefs: ['forest-seeds'], evalIds: ['CN-FR-10'], coverage: 'asserted',
   },
 ];
 
@@ -2328,29 +2507,156 @@ export const RULEBOOK_ENTRIES: RulebookEntry[] = [
 // Un-transcribed files live in RULEBOOK_EXCLUDED (no rulebook entry ids).
 export const RULEBOOK_GAPS: { ids: string[]; note: string }[] = [
   { ids: ['CN-p017-01'], note: 'Hirelings mechanics outside this slice (adaptation MO-04 P1; ACTION_GAPS tracks hire/command/hireling-generation).' },
-  { ids: ['CN-p021-01', 'CN-p021-02', 'CN-p021-04'], note: 'Full Spellbooks/Relics magic mechanics outside this slice (adaptation MG-01/02 P1; spellbooks 100 / reliquary 46 in RULEBOOK_EXCLUDED); CN-p021-03 single-use scroll 0-Fatigue consume wired by Item 176.' },
-  { ids: ['CN-p019-08'], note: 'Detachments mechanics outside this slice (tracked in ACTION_GAPS; WG detachments.md excluded).' },
+  { ids: ['CN-p019-08'], note: 'Full Detachments rules outside this slice (tracked in ACTION_GAPS; WG detachments.md excluded; individual-vs-detachment impaired/enhanced traits wired in bestiary-mechanics).' },
+  { ids: ['CN-p019-10'], note: 'Extreme ranged-attack distance impairment and ammo tracking deferred to 0.6+.' },
+  { ids: ['CN-p021-04'], note: 'General Relics recharge mechanics outside this slice (adaptation MG-02 P1; reliquary 46 in RULEBOOK_EXCLUDED); Spellbooks (CN-p021-01/02) wired in Item 199 Wave 3 and Scrolls (CN-p021-03) wired in Item 176.' },
+  { ids: ['CN-p032-09'], note: 'Dungeon Doors (locked/stuck/marching order) deferred to 0.6+.' },
+  { ids: ['CN-p033-07', 'CN-p033-08', 'CN-p033-12', 'CN-p033-13', 'CN-p034-02'], note: 'Wilderness Night travel, Sleep deprivation, Explore, Supply foraging, and seasonal Weather rolls deferred to 0.6+.' },
+  { ids: ['CN-p035-01', 'CN-p035-02', 'CN-p035-03', 'CN-p036-01', 'CN-p036-02', 'CN-p036-05', 'CN-p036-06'], note: 'Downtime Milestones, Costs, Research, Training, and Strengthening Ties deferred to 0.6+.' },
+  { ids: ['CN-p222-01', 'CN-p223-01', 'CN-p224-01', 'CN-p229-01', 'CN-p230-01', 'CN-p231-01'], note: 'Expedition-level World Omen clock and 2-of-3 Growth extraction settlement shipped in Item 241 Wave 3; free multi-campaign Downtime projects and full random Bonds/Omens sub-table variants remain deferred to 0.6+.' },
 ];
 
-// Content excluded from the vertical slice transcription (no rulebook entries; retained for reconciliation).
-// Remapped continuous pages 1-251 cover the included subset of the 362-page full order.
-export const RULEBOOK_EXCLUDED: { file: string; reason: string }[] = [
-  { file: 'players-guide/vald.md', reason: 'Vald setting lore (not in engine).' },
-  { file: 'wardens-guide/detachments.md', reason: 'Extended Detachments mechanics (out of scope).' },
-  { file: 'wardens-guide/creating-monsters.md', reason: 'Monster design guidance (P1).' },
-  { file: 'wardens-guide/creating-backgrounds.md', reason: 'Background design guidance (P1).' },
-  { file: 'wardens-guide/about-the-example-party.md', reason: 'Example party notes (flavor).' },
-  { file: 'wardens-guide/bibliography.md', reason: 'Bibliography navigation page.' },
-  { file: 'wardens-guide/pointcrawls.md', reason: 'Pointcrawl design advice (P1).' },
-  { file: 'wardens-guide/reliquary.md', reason: '46 Relics (P1).' },
-  { file: 'wardens-guide/spellbooks.md', reason: '100 Spellbooks d100 table (P1).' },
-  { file: 'wardens-guide/setting-seeds.md', reason: 'Setting seeds (handled separately in setting-seeds.ts).' },
-  { file: 'wardens-guide/dungeon-seeds.md', reason: 'Dungeon seeds (handled separately in dungeon-seeds.ts).' },
-  { file: 'wardens-guide/forest-seeds.md', reason: 'Forest seeds (P1).' },
-  { file: 'wardens-guide/naming-procedures.md', reason: 'Naming procedures (P1).' },
-  { file: 'wardens-guide/vald.md', reason: 'WG Vald setting lore.' },
-  { file: 'wardens-guide/bestiary.md (Roc)', reason: 'Listed in Monster Categories (CN-p137-01) without a core stat block among the 84 monsters (external More Monsters page).' },
-  { file: '(artwork/illustrations)', reason: 'Cairn Press artwork is not CC-licensed; text only.' },
+export type RulebookExclusionDisposition = 'deferred-planned' | 'needs-feasibility' | 'permanent-exclude';
+export type RulebookExclusionCategory =
+  | 'content-expansion'
+  | 'procedural-richness'
+  | 'subsystem-mechanics'
+  | 'legal-license'
+  | 'offline-gm-guide';
+
+export interface RulebookExcludedItem {
+  source: string;
+  disposition: RulebookExclusionDisposition;
+  category: RulebookExclusionCategory;
+  roadmapRef?: string;
+  reason: string;
+}
+
+export interface RulebookWiredModule {
+  source: string;
+  dataModule: string;
+  roadmapRef: string;
+  summary: string;
+}
+
+// External upstream chapters fully wired into dedicated data/runtime/prompt modules (pages 1-251 stay permanently locked).
+export const RULEBOOK_WIRED_MODULES: readonly RulebookWiredModule[] = [
+  {
+    source: 'players-guide/vald.md & wardens-guide/vald.md',
+    dataModule: 'data/vald-codex.ts + vald-guidance.mjs',
+    roadmapRef: '0.5-prelaunch (Item 202 Wave 2)',
+    summary: 'Vald 11 principles, 3 faiths, 3 macro-factions (Order of Nine ranks), Wood/Neighbors/Roots & Gates, and 7728 calendar distilled into static prefix-cached EN/ZH GM prompts.',
+  },
+  {
+    source: 'wardens-guide/dungeon-seeds.md',
+    dataModule: 'data/dungeon-seeds.ts + data/dungeon-policy.ts + runtime/dungeon-ecosystem.ts',
+    roadmapRef: '0.5-prelaunch (Item 202 Wave 2 + Item 224)',
+    summary: 'Full 19/19 Dungeon Seeds units wired: Purpose/Construction/Ruination, Denizens Virtues/Vices, Dungeon Factions Goal/Obstacle, Hooks, Features Throughout, 6-20 room without-replacement graph with adaptive cycles and repulsion layout, and 14 Dungeon Principles.',
+  },
+  {
+    source: 'wardens-guide/setting-seeds.md',
+    dataModule: 'data/setting-seeds.ts + runtime/region-ecosystem.ts',
+    roadmapRef: '0.5-prelaunch (Item 202 Wave 2 + Item 224)',
+    summary: 'Full 29/29 Setting Seeds 0.5-prelaunch columns wired: Culture, Resources, 1 Heart + 3-8 = 4-9 POIs with label-width repulsion layout, Regional Factions (4 tables + undercover agentNpc), Topography/Landmarks (3x20x2), Waterways, 5x20x2 POI tables, and 20x2 Path Feature/Condition.',
+  },
+  {
+    source: 'wardens-guide/naming-procedures.md',
+    dataModule: 'data/naming-procedures.ts + runtime/naming.ts',
+    roadmapRef: '0.5-prelaunch (Item 202 Wave 2)',
+    summary: 'All 10 procedural naming tables (460+ entries, including 3 explicit cross-reference terrain rows) wired into EN/ZH Region, POI, Faction, and Waterway naming.',
+  },
+  {
+    source: 'wardens-guide/creating-backgrounds.md#expertise-filter',
+    dataModule: 'data/vald-codex.ts + vald-guidance.mjs + index.ts + reference.ts',
+    roadmapRef: '0.5-prelaunch (Item 202 Wave 2)',
+    summary: '20-background expertise dictionary and Background Expertise save-skip filter wired into routeExtras, reference.character.expertise, and EN/ZH router/Warden prompts.',
+  },
+  {
+    source: 'wardens-guide/forest-seeds.md',
+    dataModule: 'data/forest-seeds.ts + data/forest-policy.ts + runtime/forest-gen.ts + runtime/forest-surface.ts + rules/forest-travel.ts',
+    roadmapRef: '0.5-prelaunch (Item 212 + Item 224)',
+    summary: 'Full 10/10 Forest Seeds tables (330 cells) promoted at p252-259 with 8-12 clearings, two-layer topographic surfaceName veil, tri-modal Forestcrawl engine, stateful standard/hidden/conditional/looping trails, Forest Events d6 (incl. Trail Shift), Getting Lost disorientation, climbTree canopy scouting, and two-tier anti-spoiler veil.',
+  },
+];
+
+// Structured three-disposition exclusion ledger (pack-intake step 1 & roadmap section 0.1.2).
+// Remapped continuous pages 1-251 cover the transcribed subset; pages 1-251 are permanent ids.
+// Every non-permanent entry carries a roadmapRef; permanent-exclude is limited to 5 verified items.
+export const RULEBOOK_EXCLUDED: readonly RulebookExcludedItem[] = [
+  // 0.6+ planned expansions (docs/product/roadmap.md section 0.1.2):
+  {
+    source: 'wardens-guide/spellbooks.md',
+    disposition: 'deferred-planned',
+    category: 'content-expansion',
+    roadmapRef: '0.6+ (docs/product/roadmap.md section 0.1.2)',
+    reason: '100 unique Spellbooks d100 effects and quirks table scheduled for 0.6+ content expansion.',
+  },
+  {
+    source: 'wardens-guide/reliquary.md',
+    disposition: 'deferred-planned',
+    category: 'content-expansion',
+    roadmapRef: '0.6+ (docs/product/roadmap.md section 0.1.2)',
+    reason: '46 Relics unique powers and Recharge conditions table scheduled for 0.6+ content expansion.',
+  },
+  {
+    source: 'wardens-guide/creating-monsters.md',
+    disposition: 'deferred-planned',
+    category: 'procedural-richness',
+    roadmapRef: '0.6+ (docs/product/roadmap.md section 0.1.2)',
+    reason: 'Four d20x2 procedural monster generation tables scheduled for 0.6+ procedural richness expansion.',
+  },
+  {
+    source: 'wardens-guide/detachments.md',
+    disposition: 'deferred-planned',
+    category: 'subsystem-mechanics',
+    roadmapRef: '0.6+ (docs/product/roadmap.md section 0.1.2)',
+    reason: 'Solo individual-vs-detachment modifiers are wired in bestiary-mechanics.ts; multi-ally detachment splits and hireling bands scheduled for 0.6+.',
+  },
+  {
+    source: 'wardens-guide/setting-seeds.md#faction-actions-and-weather',
+    disposition: 'deferred-planned',
+    category: 'subsystem-mechanics',
+    roadmapRef: '0.6+ (docs/product/roadmap.md section 0.1.2)',
+    reason: 'Cross-session d6 faction turn clocks and seasonal/unusual weather tables scheduled for 0.6+ campaign cycle.',
+  },
+  {
+    source: 'wardens-guide/vald.md#weather-in-vald',
+    disposition: 'deferred-planned',
+    category: 'subsystem-mechanics',
+    roadmapRef: '0.6+ (docs/product/roadmap.md section 0.1.2)',
+    reason: 'Vald four-season d6 weather table (calendar structure itself is in vald-codex.ts) scheduled for 0.6+ weather mechanics.',
+  },
+  // Verified permanent exclusions (strictly 5 items):
+  {
+    source: '(artwork/illustrations)',
+    disposition: 'permanent-exclude',
+    category: 'legal-license',
+    reason: 'Cairn Press artwork is not licensed under CC BY-SA 4.0; text-only legal boundary.',
+  },
+  {
+    source: 'wardens-guide/bibliography.md',
+    disposition: 'permanent-exclude',
+    category: 'offline-gm-guide',
+    reason: 'External further-reading bibliography navigation page containing zero rules or setting facts.',
+  },
+  {
+    source: 'wardens-guide/about-the-example-party.md',
+    disposition: 'permanent-exclude',
+    category: 'offline-gm-guide',
+    reason: '12-line instructional example party roster containing zero general rules or setting anchors.',
+  },
+  {
+    source: 'wardens-guide/bestiary.md (Roc)',
+    disposition: 'permanent-exclude',
+    category: 'offline-gm-guide',
+    reason: 'Listed in Monster Categories (CN-p137-01) without a core stat block among the 84 monsters (locked by ROC_NO_STAT_BLOCK).',
+  },
+  {
+    source: 'wardens-guide/pointcrawls.md & creating-backgrounds.md#anatomy',
+    disposition: 'permanent-exclude',
+    category: 'offline-gm-guide',
+    reason: '51-line route arithmetic walkthrough (formulas already wired from procedures.md) and offline custom-background authoring tutorial.',
+  },
 ];
 
 // Visible reference UI kinds: players only see rule and table entries (example/flavor/lore excluded).

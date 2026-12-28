@@ -124,3 +124,35 @@ export const DUNGEON_ROOM_KIND_DIE: { roll: [number, number]; kind: DungeonRoomK
   { roll: [4, 4], kind: 'special' },
   { roll: [5, 6], kind: 'trap' },
 ];
+
+/** Dungeon Denizens Traits d20 - Virtues (1-indexed, stored 0-based; verbatim from wardens-guide/dungeon-seeds.md). */
+export const DUNGEON_DENIZEN_VIRTUES: readonly string[] = [
+  'Compassionate', 'Courageous', 'Creative', 'Deductive', 'Honest',
+  'Incisive', 'Incorruptible', 'Individualistic', 'Loyal', 'Methodical',
+  'Polite', 'Practical', 'Resilient', 'Scholarly', 'Self-Sufficient',
+  'Solid', 'Studious', 'Suave', 'Unwavering', 'Witty',
+];
+
+/** Dungeon Denizens Traits d20 - Vices (1-indexed, stored 0-based; verbatim from wardens-guide/dungeon-seeds.md). */
+export const DUNGEON_DENIZEN_VICES: readonly string[] = [
+  'Absent-Minded', 'Aloof', 'Critical', 'Cynical', 'Greedy',
+  'Impulsive', 'Inflexible', 'Naive', 'Obstinate', 'Passive',
+  'Pedantic', 'Perfectionist', 'Sarcastic', 'Selfish', 'Skeptical',
+  'Stubborn', 'Superficial', 'Unfocused', 'Unimaginative', 'Vain',
+];
+
+/** Dungeon Factions Agendas d20 - Goal (1-indexed, stored 0-based; verbatim from wardens-guide/dungeon-seeds.md). */
+export const DUNGEON_FACTION_GOALS: readonly string[] = [
+  'Ascension', 'Creation', 'Destruction', 'Dominion', 'Enlightenment',
+  'Exploration', 'Growth', 'Innovation', 'Justice', 'Knowledge',
+  'Liberation', 'Peace', 'Power', 'Preservation', 'Protection',
+  'Redemption', 'Revenge', 'Survival', 'Transformation', 'Wealth',
+];
+
+/** Dungeon Factions Agendas d20 - Obstacle (1-indexed, stored 0-based; verbatim from wardens-guide/dungeon-seeds.md). */
+export const DUNGEON_FACTION_OBSTACLES: readonly string[] = [
+  'Conflict', 'Corruption', 'Cost', 'Danger', 'Decay',
+  'Discord', 'Division', 'Dogma', 'Exposure', 'Factionalism',
+  'Fear', 'Ignorance', 'Incompetence', 'Injustice', 'Isolation',
+  'Opposition', 'Sacrifice', 'Stagnation', 'Tradition', 'Weakness',
+];

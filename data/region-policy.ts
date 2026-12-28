@@ -13,10 +13,12 @@ export const WATCH_PENALTY_TERRAIN: Record<TerrainDifficulty, number> = { easy: 
 /** Getting-lost thresholds (procedures.md: road none / trail 2-in-6 / wilderness 3-in-6). */
 export const LOST_ON: Record<CairnPath, number> = { road: 0, trail: 2, wilderness: 3 };
 
-/** Region POI count range (deliberate reduction of setting-seeds.md "Roll 3-8 d6"). */
-export const POI_COUNT: [number, number] = [4, 6];
-/** Upper bound delta for route count: routes.length in [pois-1, pois+2]. */
-export const MAX_ROUTES_DELTA = 2;
+/** Newly rolled region POI count range (WG p.21: 1 Heart + 3-8 d6 sites = 4-9 POIs). */
+export const POI_COUNT: [number, number] = [4, 9];
+/** Legacy seed normalization minimum (accepts 4-9 POIs for backward compat with legacy 4-5 POI test seeds). */
+export const REGION_MIN_SEED_POIS = 4;
+/** Upper bound delta for route count: routes.length in [pois-1, pois+3]. */
+export const MAX_ROUTES_DELTA = 3;
 /** Daily watch budget (used for facts/narration only; night travel mechanics are P1). */
 export const WATCHES_PER_DAY = 3;
 
