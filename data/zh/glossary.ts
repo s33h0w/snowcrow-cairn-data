@@ -85,7 +85,7 @@ export const ZH_GLOSSARY: ReadonlyArray<ZhGlossaryEntry> = [
   { source: "Skin", target: "皮肤" },
   { source: "Hair", target: "头发" },
   { source: "Face", target: "面部" },
-  { source: "Speech", target: "平实" },
+  { source: "Speech", target: "言谈" },
   { source: "Clothing", target: "衣着" },
   { source: "Virtue", target: "美德" },
   { source: "Vice", target: "恶习" },

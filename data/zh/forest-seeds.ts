@@ -69,7 +69,7 @@ export const ZH_FOREST_TRAIL_MARKERS: readonly string[] = [
 
 /** Table 6: Monster d20 - Monster name (0-based; 1:1 aligned with data/zh/bestiary.ts ZH_MONSTERS). */
 export const ZH_FOREST_MONSTERS: readonly string[] = [
-  '强盗', '闪现犬', '血麋鹿', '半人马', '树精',
+  '强盗', '闪现犬', '血麋', '半人马', '树精',
   '双头巨人', '石像鬼', '绿龙', '灰熊', '杀人蜂',
   '娜迦', '夜猫', '枭熊', '小妖精', '骷髅',
   '树人', '独角兽', '鬼火', '狼', '木巨魔',
@@ -125,7 +125,7 @@ export const ZH_FOREST_HAZARDS: readonly string[] = [
 
 /** Table 9: Hazard d20 - Feature (0-based). */
 export const ZH_FOREST_HAZARD_FEATURES: readonly string[] = [
-  '豢养的宠物蛇怪', '失控扩散的旧法术', '自行活动的盔甲', '暗中窥探的飞鸟探子', '渗血的古树',
+  '豢养的宠物石化蜥蜴', '失控扩散的旧法术', '自行活动的盔甲', '暗中窥探的飞鸟探子', '渗血的古树',
   '封在晶石中的幽魂', '巨鼠盘踞的觅食场', '局限于方寸的诡异天象', '风过哀嚎的怪石', '负伤哀鸣的野兽',
   '肉眼难辨的隐形蛛网', '会动的活体稻草人', '窃取记忆的异怪', '拟态伪装的蔓藤', '会自行变幻的小径',
   '静候猎物的食腐兽', '虎视眈眈的亡骸', '浓雾抹去的踪迹', '自白骨中长出的怪树', '鬼火群聚的林隙',

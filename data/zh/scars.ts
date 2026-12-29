@@ -10,16 +10,16 @@ export interface ZhScar {
 export const ZH_SCARS: Readonly<Record<number, ZhScar>> = {
   1: { name: '永久伤痕', detail: '永久伤痕：掷 d6 决定部位；若 d6 高于你的最大 HP，取新值' },
   2: { name: '震荡重击', detail: '受震：若 d6 高于你的最大 HP，取新值' },
-  3: { name: '被击飞', detail: '被击飞：休息前陷入匮乏；休息后 d6 加入你的最大 HP' },
-  4: { name: '骨折', detail: '骨折：掷 d6 决定部位；愈合后，若 2d6 高于你的最大 HP，取新值' },
+  3: { name: '痛击倒地', detail: '痛击倒地：休息前陷入匮乏；休息后 d6 加入你的最大 HP' },
+  4: { name: '肢体骨折', detail: '肢体骨折：掷 d6 决定部位；愈合后，若 2d6 高于你的最大 HP，取新值' },
   5: { name: '染病', detail: '感染：痊愈后，若 2d6 高于你的最大 HP，取新值' },
-  6: { name: '头部创伤后遗症', detail: '头部受伤：掷 d6 决定属性；若 3d6 高于你当前属性，取新值' },
-  7: { name: '腿筋被挑', detail: '腿筋被挑：恢复后，若 3d6 高于你的最大 DEX，取新值' },
+  6: { name: '颅伤错位', detail: '颅伤错位：掷 d6 决定属性；若 3d6 高于你当前属性，取新值' },
+  7: { name: '腿筋断裂', detail: '腿筋断裂：恢复后，若 3d6 高于你的最大 DEX，取新值' },
   8: { name: '失聪', detail: '失聪：进行意志豁免；成功则最大 WIL +1d4' },
-  9: { name: '心智重塑', detail: '脑袋被撞散：若 3d6 高于你的最大 WIL，取新值' },
-  10: { name: '碎裂', detail: '碎裂：一条肢体残废；进行意志豁免，成功则最大 WIL +1d6' },
+  9: { name: '脑域重塑', detail: '脑域重塑：若 3d6 高于你的最大 WIL，取新值' },
+  10: { name: '肢体断离', detail: '肢体断离：一条肢体残废；进行意志豁免，成功则最大 WIL +1d6' },
   11: { name: '濒死重创', detail: '濒死重创：陷入匮乏且无法行动，除非被治愈，否则 1 小时内死亡；恢复后，2d6 成为你新的最大 HP' },
-  12: { name: '厄运缠身', detail: '厄运缠身：若你下次致命伤害豁免失败，你将惨死；若成功，且 3d6 高于你的最大 HP，则取新值' },
+  12: { name: '劫数难逃', detail: '劫数难逃：若你下次致命伤害豁免失败，你将惨死；若成功，且 3d6 高于你的最大 HP，则取新值' },
 };
 
 /** Entry 1 body parts (aligned with SCAR_BODY_PARTS_1: neck/hand/eye/chest/leg/ear). */

@@ -77,12 +77,12 @@ export const ZH_MONSTERS: Readonly<Record<string, ZhMonster>> = {
     ],
   },
   aranea: {
-    name: '蛛妖',
+    name: '蛛化人',
     attacks: { bite: ZH_ATTACKS.bite },
     traits: [
       '皮肤墨绿、脑部发达的巨蛛。可随意化为人形。',
       '在蛛网密布的幽暗洞窟中进行魔法研究。随身携带《魅惑》与《号令》法术书。',
-      '对蛛妖造成的火焰伤害为强化。',
+      '对蛛化人造成的火焰伤害为强化。',
     ],
   },
   bandit: {
@@ -104,12 +104,12 @@ export const ZH_MONSTERS: Readonly<Record<string, ZhMonster>> = {
     ],
   },
   basilisk: {
-    name: '蛇怪',
+    name: '石化蜥蜴',
     attacks: { bite: ZH_ATTACKS.bite },
     traits: [
       '在地底深处或脚下荆棘丛中筑巢的长蛇形蜥蜴。',
-      '不与蛇怪对视便难以与之战斗。（面向它的攻击为受损。）',
-      '凝视：面向蛇怪的目标会自下而上缓缓石化，三轮后彻底僵固。用蛇怪的砂囊可熬制解药。它的倒影无害。',
+      '不与石化蜥蜴对视便难以与之战斗。（面向它的攻击为受损。）',
+      '凝视：面向石化蜥蜴的目标会自下而上缓缓石化，三轮后彻底僵固。用石化蜥蜴的砂囊可熬制解药。它的倒影无害。',
     ],
   },
   'blink-dog': {
@@ -121,7 +121,7 @@ export const ZH_MONSTERS: Readonly<Record<string, ZhMonster>> = {
     ],
   },
   'blood-elk': {
-    name: '血麋鹿',
+    name: '血麋',
     attacks: { horns: ZH_ATTACKS.horns },
     traits: [
       '由贪婪或自私之举引发的暴行所诞。',
@@ -139,7 +139,7 @@ export const ZH_MONSTERS: Readonly<Record<string, ZhMonster>> = {
     ],
   },
   'bone-construct': {
-    name: '骸骨构装体',
+    name: '骸骨造物',
     attacks: { 'sharpened arms': ZH_ATTACKS['sharpened arms'] },
     traits: [
       '以骸骨与邪术造就的四臂巨构。',
@@ -153,11 +153,11 @@ export const ZH_MONSTERS: Readonly<Record<string, ZhMonster>> = {
     traits: [
       '体型庞大、形似地精的毛皮生物。',
       '偏好以潜行与诡计占得先机。',
-      '常统率同类组成的队伍（多为地精）。',
+      '常统率同类组成的队伍（多为哥布林）。',
     ],
   },
   'burrowing-horror': {
-    name: '掘穴恐兽',
+    name: '掘地恐魔',
     attacks: { bite: ZH_ATTACKS.bite, 'acid squirt': ZH_ATTACKS['acid squirt'] },
     traits: [
       '多足、黑眼闪亮的巨型虫类。以泥土、根茎与血肉为食。',
@@ -166,7 +166,7 @@ export const ZH_MONSTERS: Readonly<Record<string, ZhMonster>> = {
     ],
   },
   'cave-locust': {
-    name: '穴居蝗',
+    name: '洞穴蝗虫',
     attacks: { bite: ZH_ATTACKS.bite },
     traits: [
       '栖居洞穴的巨型食草蟋蟀。对多数毒物免疫。',
@@ -190,7 +190,7 @@ export const ZH_MONSTERS: Readonly<Record<string, ZhMonster>> = {
     ],
   },
   'creeping-vines': {
-    name: '蔓生藤',
+    name: '蔓生藤蔓',
     attacks: { vines: ZH_ATTACKS.vines },
     traits: [
       '外表如同寻常的休眠藤蔓。袭击路过的生灵，以其尸身为肥。',
@@ -224,7 +224,7 @@ export const ZH_MONSTERS: Readonly<Record<string, ZhMonster>> = {
     ],
   },
   'eye-of-terror': {
-    name: '恐怖之眼',
+    name: '恐惧之眼',
     attacks: { bite: ZH_ATTACKS.bite },
     traits: [
       '漂浮的球体，生着大嘴、巨眼与数只长在长柄顶端的小眼。',
@@ -251,7 +251,7 @@ export const ZH_MONSTERS: Readonly<Record<string, ZhMonster>> = {
     ],
   },
   'gelatinous-ooze': {
-    name: '凝胶怪',
+    name: '凝胶软泥怪',
     attacks: { 'devouring touch': ZH_ATTACKS['devouring touch'] },
     traits: [
       '大团无定形的透明胶质。在地城与地下洞窟中无脑觅食。',
@@ -291,7 +291,7 @@ export const ZH_MONSTERS: Readonly<Record<string, ZhMonster>> = {
     ],
   },
   goblin: {
-    name: '地精',
+    name: '哥布林',
     attacks: { dagger: ZH_ATTACKS.dagger, sling: ZH_ATTACKS.sling },
     traits: [
       '矮小怪诞的类人生物，肤色呈绿、棕、灰等土色。',
@@ -356,7 +356,7 @@ export const ZH_MONSTERS: Readonly<Record<string, ZhMonster>> = {
     ],
   },
   'hooded-men': {
-    name: '兜帽客',
+    name: '兜帽人',
     attacks: { leystaff: ZH_ATTACKS.leystaff },
     traits: [
       '密林守望者；一个从地脉、符文石之类汲取力量的教团。',
@@ -374,7 +374,7 @@ export const ZH_MONSTERS: Readonly<Record<string, ZhMonster>> = {
     ],
   },
   'invisible-stalker': {
-    name: '隐形追猎者',
+    name: '隐形潜猎者',
     attacks: { fists: ZH_ATTACKS.fists },
     traits: [
       '被强大法师塑入现实的智能存在。完全隐形且无声。',
@@ -418,7 +418,7 @@ export const ZH_MONSTERS: Readonly<Record<string, ZhMonster>> = {
     ],
   },
   manticore: {
-    name: '蝎尾狮',
+    name: '蝎狮',
     attacks: { claws: ZH_ATTACKS.claws, 'tail spike': ZH_ATTACKS['tail spike'] },
     traits: [
       '心怀怨毒的怪物，人面狮身，生蝙蝠之翼与蝎尾。栖居山野、废弃城堡与被遗忘的地城。',
@@ -427,16 +427,16 @@ export const ZH_MONSTERS: Readonly<Record<string, ZhMonster>> = {
     ],
   },
   mimic: {
-    name: '拟态怪',
+    name: '拟形怪',
     attacks: { bite: ZH_ATTACKS.bite },
     traits: [
       '心怀恶意的变形怪，化作地城中常见的无生命物件。',
       '伪装时纹丝不动，突袭靠近之人。',
-      '拟态怪的唾液极为黏稠，难以清除。炼金师愿为最小一瓶出价高达 150gp。',
+      '拟形怪的唾液极为黏稠，难以清除。炼金师愿为最小一瓶出价高达 150gp。',
     ],
   },
   'mind-lasher': {
-    name: '心灵鞭笞者',
+    name: '夺心鞭',
     attacks: { tentacles: ZH_ATTACKS.tentacles },
     traits: [
       '紫肤鱿首的类人生物。栖居地底深处或星际航船。以其他类人生物的大脑为食，汲取记忆与生命精华。才智极高，却邪恶到难以置信。',
@@ -510,7 +510,7 @@ export const ZH_MONSTERS: Readonly<Record<string, ZhMonster>> = {
     ],
   },
   phoenix: {
-    name: '凤凰',
+    name: '不死鸟',
     attacks: { talons: ZH_ATTACKS.talons },
     traits: [
       '纯焰所化的聪慧鹰形精魂，见于荒僻沙漠与高山之巅。',
@@ -545,7 +545,7 @@ export const ZH_MONSTERS: Readonly<Record<string, ZhMonster>> = {
     ],
   },
   reptilian: {
-    name: '蜥人',
+    name: '蜥蜴人',
     attacks: { 'bone spear': ZH_ATTACKS['bone spear'] },
     traits: [
       '两栖类人生物，在沼泽与丛林附近聚族而居。',
@@ -553,12 +553,12 @@ export const ZH_MONSTERS: Readonly<Record<string, ZhMonster>> = {
     ],
   },
   'root-goblin': {
-    name: '根须地精',
+    name: '根地精',
     attacks: { spear: ZH_ATTACKS.spear },
     traits: [
       '除非占优（如人数众多），否则回避战斗。',
       '拼死守护偷来的财物。',
-      '根须地精视法术书为珍宝，随时愿意交易。',
+      '根地精视法术书为珍宝，随时愿意交易。',
     ],
   },
   'root-witch': {
@@ -598,7 +598,7 @@ export const ZH_MONSTERS: Readonly<Record<string, ZhMonster>> = {
     ],
   },
   'shambling-mound': {
-    name: '蔓生泥怪',
+    name: '蹒跚蔓尸',
     attacks: { tendrils: ZH_ATTACKS.tendrils },
     traits: [
       '由黏滑植被构成的高大人形。栖居阴暗沼泽与潮湿地下。',
@@ -616,7 +616,7 @@ export const ZH_MONSTERS: Readonly<Record<string, ZhMonster>> = {
     ],
   },
   'sky-giant': {
-    name: '天空巨人',
+    name: '天穹巨人',
     attacks: { mace: ZH_ATTACKS.mace },
     traits: [
       '白肤高耸的巨人，居于高山之巅的城堡。',
@@ -644,12 +644,12 @@ export const ZH_MONSTERS: Readonly<Record<string, ZhMonster>> = {
     ],
   },
   'swine-thing': {
-    name: '猪面怪',
+    name: '猪形怪',
     attacks: { gore: ZH_ATTACKS.gore },
     traits: [
-      '肥胖的类人生物，会化作巨大猪面怪物以饱餐人肉。',
+      '肥胖的类人生物，会化作巨大猪形怪物以饱餐人肉。',
       '偏好猎食靠近森林与湿地的偏远聚落。只能在夜间变形。',
-      '魅惑：目标对猪魔唯命是从，直至其被杀死。每轮意志豁免一次以挣脱。',
+      '魅惑：目标对猪形怪唯命是从，直至其被杀死。每轮意志豁免一次以挣脱。',
     ],
   },
   titan: {
@@ -705,16 +705,16 @@ export const ZH_MONSTERS: Readonly<Record<string, ZhMonster>> = {
     ],
   },
   viper: {
-    name: '蝰蛇',
+    name: '毒蛇',
     attacks: { bite: ZH_ATTACKS.bite },
     traits: [
-      '常见于洞窟、地坑等阴暗之处的蝰蛇。其毒囊可制解毒剂。',
+      '常见于洞窟、地坑等阴暗之处的毒蛇。其毒囊可制解毒剂。',
       '凭热感与气味追踪猎物。',
       '致命伤害：目标中毒，无解药则 1d12 小时内毙命。',
     ],
   },
   'warp-panther': {
-    name: '迁跃豹',
+    name: '次元豹',
     attacks: { tentacles: ZH_ATTACKS.tentacles, bite: ZH_ATTACKS.bite },
     traits: [
       '形似黑豹的狰狞掠食者，背生锋利如刃的长触手。',
@@ -723,7 +723,7 @@ export const ZH_MONSTERS: Readonly<Record<string, ZhMonster>> = {
     ],
   },
   'warrior-snail': {
-    name: '武士蜗牛',
+    name: '战士蜗牛',
     attacks: { tentacles: ZH_ATTACKS.tentacles },
     traits: [
       '生着沉重棍状触手的巨型披甲蜗牛。',
