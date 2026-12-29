@@ -79,7 +79,7 @@ export const ZH_FOREST_MONSTERS: readonly string[] = [
 export const ZH_FOREST_MONSTER_ACTIVITIES: readonly string[] = [
   '掘穴', '掩埋某物', '大肆破坏', '大快朵颐', '垂死挣扎',
   '激烈搏斗', '采食觅食', '警戒守卫', '隐蔽藏身', '追踪猎杀',
-  '正在杀戮', '求偶交配', '悲鸣哀悼', '巡行戒备', '潜伏游荡',
+  '正在杀戮', '护巢求偶', '悲鸣哀悼', '巡行戒备', '潜伏游荡',
   '养伤休整', '侦察动静', '暗中尾随', '折磨猎物', '身陷囹圄',
 ];
 

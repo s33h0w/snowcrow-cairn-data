@@ -70,7 +70,7 @@ export const ZH_DUNGEON_MONSTER_GROUPS: readonly string[] = [
 /** Monster Stock d20 - Activity (0-based, index-aligned with EN; verb phrase). */
 export const ZH_DUNGEON_MONSTER_ACTIVITIES: readonly string[] = [
   '筑巢', '吞食', '垂死挣扎', '搏斗', '生长',
-  '四处游荡', '藏匿', '杀戮', '交配', '哀悼',
+  '四处游荡', '藏匿', '杀戮', '护巢求偶', '哀悼',
   '巡逻', '祈祷', '守护着什么', '休养', '密谋',
   '沉睡', '潜行追踪', '折磨着什么', '训练', '被困',
 ];
