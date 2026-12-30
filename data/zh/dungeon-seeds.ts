@@ -149,7 +149,7 @@ export const ZH_DUNGEON_FACTION_OBSTACLES: readonly string[] = [
 
 /** Authored Simplified Chinese dungeon entry hook templates (0-based, aligned with DUNGEON_HOOK_TEMPLATES). */
 export const ZH_DUNGEON_HOOK_TEMPLATES: readonly string[] = [
-  '附近乡长悬赏金币，只求确认这处{condition}的{use}不再危及官道。',
+  '附近里长悬赏金币，只求确认这处{condition}的{use}不再危及官道。',
   '邻近村落传言称，{faction}近来屡次从这座旧日{use}向外搬运封箱。',
   '一名垂死旅人将入口炭图塞进你手里，发誓经历{cause}后仍有奇物留存其间。',
   '当地乡民低语：{builder}昔年遗留之物仍在{condition}的厅室深处蠢动。',

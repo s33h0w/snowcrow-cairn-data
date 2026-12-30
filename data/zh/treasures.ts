@@ -45,8 +45,8 @@ export const ZH_TREASURES: Readonly<Record<string, ZhMundaneTreasureEntry>> = {
     summary: '以老铸厂纯银打制的棱纹高颈执壶与配套水盆。',
   },
   'treasure-silver-candelabrum': {
-    name: '氧化纯银七枝烛台',
-    summary: '实心铸银的七枝厅堂大烛台，表面蒙着潮湿烟灰。',
+    name: '乌银七枝烛台',
+    summary: '实心铸银的七枝厅堂大烛台，表面蒙着潮湿烟灰与暗沉乌斑。',
   },
   'treasure-tapestry-bolt': {
     name: '商队金线挂毯卷',

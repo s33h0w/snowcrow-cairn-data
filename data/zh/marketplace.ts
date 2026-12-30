@@ -81,7 +81,7 @@ export const ZH_MARKETPLACE: Readonly<Record<string, ZhMarketplaceEntry>> = {
   'mkt-outdoor-comfort': { name: '野外休憩用具', aliases: ['户外用品', '毯子', '吊床'] },
   'mkt-parchment': { name: '羊皮纸' },
   'mkt-pole': { name: '长杆（10 英尺）', aliases: ['长杆', '木杆', '长杆 10 尺'] },
-  'mkt-repellent': { name: '驱避剂', aliases: ['驱虫剂', '狼毒草', '艾草'] },
+  'mkt-repellent': { name: '辟秽药粉', aliases: ['驱避剂', '驱虫剂', '狼毒草', '艾草'] },
   'mkt-rope': { name: '绳索（25 英尺）', aliases: ['绳索', '绳子', '麻绳', '绳索 25 尺'] },
   'mkt-sedative': { name: '镇静剂' },
   'mkt-sewing-kit': { name: '针线包' },
