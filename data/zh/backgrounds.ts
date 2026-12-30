@@ -1,7 +1,7 @@
 // Simplified Chinese static data for the 20 Cairn 2e starting backgrounds (pure static data, R6-guarded).
 // Adapted and translated from Cairn 2e (CC BY-SA 4.0); changes were made; terminology follows a Chinese glossary maintained by the project.
 // Keys match Background.id (20/20, L2-enforced); names match data/zh/glossary.ts verbatim.
-// d10 personal names are untranslated. tableA/tableB have 6 rows each (values 1-6) with dice/numbers/ability tokens preserved verbatim.
+// d10 localized Chinese personal names live in ZH_CHARACTER_NAMES for lang === 'zh'. tableA/tableB have 6 rows each (values 1-6) with dice/numbers/ability tokens preserved verbatim.
 export interface ZhBackgroundTableRow {
   value: number;
   text: string;
@@ -519,4 +519,28 @@ export const ZH_BACKGROUNDS: Readonly<Record<string, ZhBackground>> = {
       ],
     },
   },
+};
+
+/** Pure Chinese adventurer name pools for ZH Gen-1 setup & successor respawns (10 names × 20 backgrounds; pure static data, R6-guarded). */
+export const ZH_CHARACTER_NAMES: Readonly<Record<string, readonly string[]>> = {
+  aurifex: ['赫斯提', '巴泽尔', '卢恩', '棱石', '余烬', '昆特', '丹炉', '莫丹', '萨拉曼', '贾齐娅'],
+  'barber-surgeon': ['威尔莫', '帕奇', '兰塞特', '索邦', '西奥', '卡特维', '休谟', '兰斯福', '明眸', '约翰娜'],
+  'beast-handler': ['阿玛拉', '沃尔夫', '米蕾耶', '索伦', '弗雷基', '阿斯特', '格里克', '博雷亚', '维达', '马修斯'],
+  bonekeeper: ['寒鸦', '乌木', '莫罗', '紫杉', '帕尔', '莱斯', '比娅', '巴纳比', '维斯珀', '莱德'],
+  cutpurse: ['尼克斯', '斯莱', '维拉', '塔姆', '拉克', '基普', '布莱尔', '芬奇', '苔丝', '科尔'],
+  fieldwarden: ['麦穗', '罗恩', '布兰', '艾尔莎', '加雷斯', '海泽尔', '托尔', '梅芙', '奥克', '林恩'],
+  fletchwind: ['灰羽', '柳风', '阿什', '罗宾', '鹰眼', '凯尔', '希尔瓦', '盖尔', '里德', '苔影'],
+  foundling: ['法努斯', '雪滴', '微光', '银露', '布里姆', '冬至', '钢瞳', '阿蒂娅', '游丝', '榛子'],
+  'fungal-forager': ['恩瑟', '乌兹', '希尔达', '卡伦', '莱夫', '拉坦', '穆蕾拉', '拉尔', '佩尔', '牧歌'],
+  greenwise: ['冈瑟', '青苔', '蕨叶', '地衣', '树根', '柳枝', '鼠尾草', '蓍草', '花楸', '白蜡'],
+  'half-witch': ['索蕾娜', '维莱斯', '布林', '萨宾', '拉兹万', '罗威娜', '加伦', '夜影', '维克斯', '伊万'],
+  hexenbane: ['珀西瓦', '菲利克斯', '伊索德', '沃夫兰', '奥德里', '艾拉', '奥斯温', '伊沃', '布伦希', '碧翠丝'],
+  jongleur: ['贾克斯', '塞琳', '巴拉德', '艾达', '莫特', '塞勒', '特里普', '兰托斯', '回响', '朱比洛'],
+  kettlewright: ['弗格斯', '伊恩', '布拉姆', '伊德里斯', '海丝特', '达拉赫', '瑟伦', '罗南', '贝雷克', '洛伦兹'],
+  marchguard: ['甘恩', '微明', '西尔莎', '寒霜', '荆棘', '芦苇', '德克', '拉格纳', '布里', '阿西姆'],
+  mountebank: ['安布罗', '卢修斯', '博雷加', '科尼利', '咏叹', '拓芙', '靛青', '德尔菲', '索莲', '诺亚'],
+  outrider: ['德雷克', '赛拉', '基尔', '达里乌', '瓦伦', '罗里克', '雅拉', '瑞伊', '利爪', '乔里'],
+  prowler: ['温达', '布里埃', '塞隆', '蔡斯', '努贾', '德夫', '渡鸦', '阿拉万', '玄貂', '巴鲁阿'],
+  'rill-runner': ['疾风', '吹笛人', '溪流', '阿代尔', '顽石', '山谷', '鹪鹩', '崖壁', '细雨', '知更'],
+  scrivener: ['拉兹洛', '斯蒂洛', '阿克莎', '比萨', '霁云', '卡拉莫', '雨果', '秋水', '墨羽', '朱利安'],
 };
