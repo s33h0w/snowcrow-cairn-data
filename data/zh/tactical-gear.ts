@@ -186,5 +186,6 @@ export const ZH_TACTICAL_GEAR_RULES: Readonly<Record<string, string>> = {
   "gear-everquill": "恒锋羽笔，可在任意材质上刻写记号。",
   "gear-whisper-vial": "低语瓶，封存密语供开启者聆听。",
   "gear-echo-leaf": "回响叶，展卷窥见持卷者近况。",
-  "gear-bow": "弓胎，依制弓木料表赋予属性。"
+  "gear-bow": "弓胎，依制弓木料表赋予属性。",
+  "gear-bond-strange-compass": "奇异罗盘，战外辨识异象与方位，交战贴身时无法细察。"
 };

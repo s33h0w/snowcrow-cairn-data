@@ -508,4 +508,5 @@ export const TACTICAL_GEAR_CATALOG: Readonly<Record<string, TacticalGearSpec>> =
   'gear-everquill': u('scouting_or_camp', 'Writes on any surface without dulling.'),
   'gear-whisper-vial': u('social_leverage', 'Stores a whispered message to replay when uncorked.'),
   'gear-echo-leaf': u('scouting_or_camp', 'Living parchment revealing the recent day of whoever unfurls it.'),
+  'gear-bond-strange-compass': u('scouting_or_camp', 'Strange compass pointing toward hidden anomalies and bearings out of combat.'),
 };
