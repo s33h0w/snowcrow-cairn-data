@@ -45,6 +45,8 @@ export interface MonsterMechanics {
   /** Mundane attack defense: immune (Ghost/Shadow), impaired (Crypt Guardian/Water Elemental/Werewolf), melee-impaired (Blink Dog), gaze-impaired (Basilisk). */
   incomingMundane?: 'normal' | 'impaired' | 'immune' | 'melee-impaired' | 'gaze-impaired';
   weaknessEnhanced?: readonly ('silver' | 'iron' | 'fire')[];
+  /** Immune to fire and heat damage (Hellhound, Phoenix). */
+  fireImmune?: boolean;
   /** Troll survives Critical Damage saves and only truly dies at 0 STR. */
   survivesCritUntilZeroStr?: boolean;
   /** Post-death corpse disposal warning kind (no fabricated per-round combat healing). */
@@ -386,7 +388,7 @@ export const MONSTER_MECHANICS: Readonly<Record<string, MonsterMechanics>> = {
   ettin: { id: 'ettin', spawnTier: 'excluded', attackPolicy: 'primary' },
   'eye-of-terror': { id: 'eye-of-terror', spawnTier: 'excluded', attackPolicy: 'primary' },
   'green-dragon': { id: 'green-dragon', spawnTier: 'excluded', attackPolicy: 'primary', detachment: true },
-  hellhound: { id: 'hellhound', spawnTier: 'excluded', attackPolicy: 'alternate-round' },
+  hellhound: { id: 'hellhound', spawnTier: 'excluded', attackPolicy: 'alternate-round', fireImmune: true },
   'mind-lasher': {
     id: 'mind-lasher',
     spawnTier: 'excluded',
@@ -399,7 +401,7 @@ export const MONSTER_MECHANICS: Readonly<Record<string, MonsterMechanics>> = {
     attackPolicy: 'primary',
     incomingMundane: 'melee-impaired',
   },
-  phoenix: { id: 'phoenix', spawnTier: 'excluded', attackPolicy: 'primary' },
+  phoenix: { id: 'phoenix', spawnTier: 'excluded', attackPolicy: 'primary', fireImmune: true },
   'purple-worm': {
     id: 'purple-worm',
     spawnTier: 'excluded',
