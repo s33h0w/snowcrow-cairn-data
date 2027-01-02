@@ -4,7 +4,7 @@ Standalone **CC BY-SA 4.0** open game data mirror for **Cairn Second Edition** a
 
 - Mirror repository: https://github.com/s33h0w/snowcrow-cairn-data
 - License: Creative Commons Attribution-ShareAlike 4.0 International (https://creativecommons.org/licenses/by-sa/4.0/)
-- Source snapshot commit: `07e00d874b924f1e206f38d4a3174f3552cacca0` (one-way verified export; contains only `data/`, `README.md`, and `LICENSE`)
+- Source snapshot commit: `e2dde0a6c70d9ada7c1fd7103d38bcf779a55c49` (one-way verified export; contains only `data/`, `README.md`, and `LICENSE`)
 - Scope: Includes English rulebook tables under `data/` and localized Simplified Chinese string tables under `data/zh/` (all code comments, docs, and commit messages are strictly English).
 
 ## Attribution
