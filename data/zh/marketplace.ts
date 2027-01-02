@@ -69,7 +69,7 @@ export const ZH_MARKETPLACE: Readonly<Record<string, ZhMarketplaceEntry>> = {
   'mkt-animal-feed': { name: '饲料', aliases: ['牲畜饲料', '草料'] },
 
   // Gear (47)
-  'mkt-air-bladder': { name: '浮囊', aliases: ['气囊'] },
+  'mkt-air-bladder': { name: '浮囊', aliases: ['气囊', '气囊水袋', '潜水气囊', '换气囊', '呼吸囊'] },
   'mkt-antitoxin': { name: '解毒剂' },
   'mkt-bandages': { name: '绷带' },
   'mkt-bathing-goods': { name: '沐浴用品', aliases: ['洗浴用品', '肥皂', '香水'] },
@@ -81,11 +81,11 @@ export const ZH_MARKETPLACE: Readonly<Record<string, ZhMarketplaceEntry>> = {
   'mkt-chest': { name: '箱子', aliases: ['木箱'] },
   'mkt-chisel': { name: '凿子' },
   'mkt-common-agents': { name: '常用辅料', aliases: ['胶水', '油脂'] },
-  'mkt-common-tools': { name: '常用工具', aliases: ['锤子', '铲子', '矿镐', '铁镐', '鹤嘴锄'] },
+  'mkt-common-tools': { name: '常用工具', aliases: ['锤子', '铁锤', '手锤', '铲子', '小铲子', '铁锹', '矿镐', '铁镐', '鹤嘴锄', '钳子', '铁钳'] },
   'mkt-crowbar': { name: '撬棍', aliases: ['铁撬', '撬杠'] },
   'mkt-compass': { name: '罗盘', aliases: ['指南针'] },
   'mkt-complex-instruments': { name: '复杂乐器', aliases: ['风笛', '提琴'] },
-  'mkt-containers': { name: '容器', aliases: ['麻袋', '水囊'] },
+  'mkt-containers': { name: '容器', aliases: ['麻袋', '水囊', '水袋', '牛皮水袋', '皮水袋', '羊皮水袋'] },
   'mkt-cooking-gear': { name: '炊具', aliases: ['锅具'] },
   'mkt-costume-gear': { name: '戏服道具', aliases: ['乔装用品', '伪装用品'] },
   'mkt-dowsing-rod': { name: '占卜杖', aliases: ['探矿杖'] },

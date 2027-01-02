@@ -88,7 +88,7 @@ export const MARKETPLACE_ENTRIES: readonly MarketplaceEntry[] = [
   { id: 'mkt-animal-feed', name: 'Animal Feed', aliases: ['fodder', 'livestock feed'], category: 'upkeep', price: 5, size: 'bulky', count: 3 },
 
   // Gear (47)
-  { id: 'mkt-air-bladder', name: 'Air Bladder', category: 'gear', price: 5, size: 'normal' },
+  { id: 'mkt-air-bladder', name: 'Air Bladder', aliases: ['diving bladder', 'breathing bladder'], category: 'gear', price: 5, size: 'normal' },
   { id: 'mkt-antitoxin', name: 'Antitoxin', category: 'gear', price: 20, size: 'normal', count: 1 },
   { id: 'mkt-bandages', name: 'Bandages', aliases: ['bandage'], category: 'gear', price: 30, size: 'normal', count: 3 },
   { id: 'mkt-bathing-goods', name: 'Bathing Goods', aliases: ['soap', 'perfume'], category: 'gear', price: 5, size: 'normal' },
@@ -100,11 +100,11 @@ export const MARKETPLACE_ENTRIES: readonly MarketplaceEntry[] = [
   { id: 'mkt-chest', name: 'Chest', category: 'gear', price: 25, size: 'normal' },
   { id: 'mkt-chisel', name: 'Chisel', category: 'gear', price: 5, size: 'normal' },
   { id: 'mkt-common-agents', name: 'Common Agents', aliases: ['glue', 'grease'], category: 'gear', price: 10, size: 'normal' },
-  { id: 'mkt-common-tools', name: 'Common Tools', aliases: ['hammer', 'shovel', 'pick', 'pickaxe'], category: 'gear', price: 10, size: 'normal' },
+  { id: 'mkt-common-tools', name: 'Common Tools', aliases: ['hammer', 'mallet', 'spade', 'shovel', 'pick', 'pickaxe', 'pincers', 'tongs'], category: 'gear', price: 10, size: 'normal' },
   { id: 'mkt-crowbar', name: 'Crowbar', aliases: ['prybar', 'pry bar'], category: 'gear', price: 10, size: 'normal' },
   { id: 'mkt-compass', name: 'Compass', category: 'gear', price: 75, size: 'normal' },
   { id: 'mkt-complex-instruments', name: 'Complex Instruments', aliases: ['bagpipes', 'fiddle'], category: 'gear', price: 50, size: 'normal' },
-  { id: 'mkt-containers', name: 'Containers', aliases: ['sack', 'waterskin'], category: 'gear', price: 10, size: 'normal' },
+  { id: 'mkt-containers', name: 'Containers', aliases: ['sack', 'waterskin', 'leather waterskin'], category: 'gear', price: 10, size: 'normal' },
   { id: 'mkt-cooking-gear', name: 'Cooking Gear', aliases: ['pots', 'utensils'], category: 'gear', price: 10, size: 'normal' },
   { id: 'mkt-costume-gear', name: 'Costume Gear', aliases: ['face paint', 'disguise'], category: 'gear', price: 15, size: 'normal' },
   { id: 'mkt-dowsing-rod', name: 'Dowsing Rod', category: 'gear', price: 15, size: 'normal' },
